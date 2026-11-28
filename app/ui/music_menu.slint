@@ -364,7 +364,7 @@ export component MusicMenu inherits Rectangle {
         // the sleeve's catalogue line
         if root.skin == 1 && root.kind == 0: Text {
             x: root.pad-x; y: root.height - 31px + 8px; width: root.width - 2 * root.pad-x; height: 13px;
-            text: "PNL·0005  ·  33⅓ RPM  ·  STEREO";
+            text: @tr("PNL·0005  ·  33⅓ RPM  ·  STEREO");
             font-family: "Courier Prime"; font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; color: #6b6256;
             horizontal-alignment: right; vertical-alignment: center;
         }
@@ -378,7 +378,7 @@ export component MusicMenu inherits Rectangle {
                 width: parent.width; height: self.preferred-height;
                 alignment: start;
                 MenuSetRow {
-                    skin: root.skin; label: "Look"; ctl-h: 48px; ink: root.ink; muted: root.muted;
+                    skin: root.skin; label: @tr("Look"); ctl-h: 48px; ink: root.ink; muted: root.muted;
                     Dropdown {
                         width: parent.width;
                         options: ["Plain", "Full cover", "Turntable", "Cassette", "Half cassette"];
@@ -399,7 +399,7 @@ export component MusicMenu inherits Rectangle {
                 }
                 // turntable: the wood of the counter it stands on (photo swatches, as many in a row as fit)
                 if root.style == 2: MenuSetRow {
-                    skin: root.skin; label: "Counter"; ink: root.ink; muted: root.muted;
+                    skin: root.skin; label: @tr("Counter"); ink: root.ink; muted: root.muted;
                     ctl-h: 8px + root.wood-rows * 32px + (root.wood-rows - 1) * 10px;
                     for w[i] in root.woods: Rectangle {
                         x: 4px + Math.mod(i, root.wood-cols) * 60px; y: 4px + Math.floor(i / root.wood-cols) * 42px; width: 52px; height: 32px;
@@ -423,7 +423,7 @@ export component MusicMenu inherits Rectangle {
                     }
                 }
                 MenuSetRow {
-                    skin: root.skin; label: "Long titles"; ctl-h: 40px; ink: root.ink; muted: root.muted;
+                    skin: root.skin; label: @tr("Long titles"); ctl-h: 40px; ink: root.ink; muted: root.muted;
                     Segmented {
                         width: parent.width;
                         options: ["Cut off", "Scroll"];
@@ -434,7 +434,7 @@ export component MusicMenu inherits Rectangle {
                 }
                 // the scroll speed in five steps, slow .. fast (the bubble names the step)
                 if root.scroll: MenuSetRow {
-                    skin: root.skin; label: "Scroll speed"; ctl-h: 44px; ink: root.ink; muted: root.muted;
+                    skin: root.skin; label: @tr("Scroll speed"); ctl-h: 44px; ink: root.ink; muted: root.muted;
                     TouchSlider {
                         width: parent.width;
                         value: (root.scroll-speed - 1) / 4;
@@ -454,11 +454,11 @@ export component MusicMenu inherits Rectangle {
             width: done-w.preferred-width + 44px;
             x: root.width - root.pad-x - self.pad - self.width;
             y: root.height - root.foot + (root.skin == 0 ? 6px : 8px);
-            text: "Done"; primary: true;
+            text: @tr("Done"); primary: true;
             tk-raised: root.raised; tk-pressed: root.pressed; tk-text: root.ink; tk-on-text: root.on-text;
             clicked => { root.done(); }
         }
-        done-w := Text { visible: false; text: "Done"; font-size: 16px; font-weight: 600; }
+        done-w := Text { visible: false; text: @tr("Done"); font-size: 16px; font-weight: 600; }
 
         // the J-card's crease shadow while it unfolds
         if root.skin == 2 && root.j-fold: Rectangle {

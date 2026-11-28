@@ -185,13 +185,13 @@ component TodoReceipt inherits Rectangle {
                 color: root.ink; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
             ReceiptDashes { ink: root.ink; }
             Rectangle { height: 28px;
-                Text { x: 0; y: 0; height: parent.height; text: "ITEMS LEFT"; font-family: "DejaVu Sans Mono"; font-size: 14px; color: root.ink; vertical-alignment: center; }
+                Text { x: 0; y: 0; height: parent.height; text: @tr("ITEMS LEFT"); font-family: "DejaVu Sans Mono"; font-size: 14px; color: root.ink; vertical-alignment: center; }
                 Text { x: 0; y: 0; width: parent.width; height: parent.height; text: root.open-items.length; font-family: "DejaVu Sans Mono"; font-size: 14px;
                     font-weight: 700; color: root.ink; horizontal-alignment: right; vertical-alignment: center; }
             }
             if root.done-items.length > 0: Rectangle { height: 30px;
                 TapArea { tapped => { Act.act("todo.done-toggle", ""); } }
-                Text { x: 0; y: 0; height: parent.height; text: "DONE"; font-family: "DejaVu Sans Mono"; font-size: 14px; color: root.ink; vertical-alignment: center; }
+                Text { x: 0; y: 0; height: parent.height; text: @tr("DONE"); font-family: "DejaVu Sans Mono"; font-size: 14px; color: root.ink; vertical-alignment: center; }
                 Text { x: 0; y: 0; width: parent.width; height: parent.height; text: root.done-items.length + (root.show-done ? "  ▲" : "  ▼");
                     font-family: "DejaVu Sans Mono"; font-size: 14px; font-weight: 700; color: root.ink; horizontal-alignment: right; vertical-alignment: center; }
             }
@@ -283,9 +283,9 @@ component TodoTerminal inherits Rectangle {
         }
     }
     // the prompt: tap to add
-    TermLine { x: 20px; y: 420px; width: 150px; height: 30px; text: "panel@home:~$"; ink: root.g; }
+    TermLine { x: 20px; y: 420px; width: 150px; height: 30px; text: @tr("panel@home:~$"); ink: root.g; }
     Rectangle { x: 20px + 14 * 9.63px; y: 426px; width: 10px; height: 18px; background: root.g; }
-    TermLine { x: 20px + 16 * 9.63px; y: 420px; width: 280px; height: 30px; fs: 14px; text: "# tap to add"; ink: root.dim; glow: false; }
+    TermLine { x: 20px + 16 * 9.63px; y: 420px; width: 280px; height: 30px; fs: 14px; text: @tr("# tap to add"); ink: root.dim; glow: false; }
     TouchArea { x: 0; y: 412px; width: root.width; height: 60px; clicked => { Act.act("todo.add", ""); } }
     Image { x: 0; y: 0; width: 480px; height: 480px; source: @image-url("todo/term-scan.png"); }
 }
@@ -476,7 +476,7 @@ export component TodoPage inherits Rectangle {
                 if root.done-items.length > 0: Rectangle { height: 44px;
                     TapArea { tapped => { Act.act("todo.done-toggle", ""); } }
                     HorizontalLayout { padding-left: 4px; spacing: 8px; alignment: start;
-                        Text { text: "Completed"; font-size: 15px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
+                        Text { text: @tr("Completed"); font-size: 15px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
                         Text { text: root.done-items.length; font-size: 15px; color: Theme.faint; vertical-alignment: center; }
                         Icon { width: 20px; text: root.show-done ? "\u{F0143}" : "\u{F0140}"; font-size: 20px; color: Theme.faint; }
                     }
@@ -617,7 +617,7 @@ export component TodoPage inherits Rectangle {
                 dr := Text { x: min(0px, parent.width - 4px - self.preferred-width); y: 0; width: self.preferred-width; height: parent.height;
                     text: root.draft; font-size: 17px; color: Theme.text; vertical-alignment: center; }
                 if !root.note-on: Rectangle { x: root.draft == "" ? 0px : dr.x + dr.preferred-width + 1px; y: (parent.height - 24px) / 2; width: 2px; height: 24px; background: Theme.accent; }
-                if root.draft == "": Text { x: 6px; y: 0; height: parent.height; text: "New item"; font-size: 17px; color: Theme.faint; vertical-alignment: center; }
+                if root.draft == "": Text { x: 6px; y: 0; height: parent.height; text: @tr("New item"); font-size: 17px; color: Theme.faint; vertical-alignment: center; }
             }
         }
         if root.can-note: Rectangle { x: 16px; y: 146px; width: 448px; height: 36px; border-radius: 12px; background: Theme.surface;
@@ -627,14 +627,14 @@ export component TodoPage inherits Rectangle {
                 nd := Text { x: min(0px, parent.width - 4px - self.preferred-width); y: 0; width: self.preferred-width; height: parent.height;
                     text: root.note-draft; font-size: 15px; color: Theme.text; vertical-alignment: center; }
                 if root.note-on: Rectangle { x: root.note-draft == "" ? 0px : nd.x + nd.preferred-width + 1px; y: (parent.height - 20px) / 2; width: 2px; height: 20px; background: Theme.accent; }
-                if root.note-draft == "": Text { x: 6px; y: 0; height: parent.height; text: "Description"; font-size: 15px; color: Theme.faint; vertical-alignment: center; }
+                if root.note-draft == "": Text { x: 6px; y: 0; height: parent.height; text: @tr("Description"); font-size: 15px; color: Theme.faint; vertical-alignment: center; }
             }
         }
         if root.can-due: Segmented { x: 16px; y: root.can-note ? 186px : 164px; width: 448px; height: root.can-note ? 34px : 40px;
             options: ["Today", "Tomorrow", root.due-pick == 2 ? root.due-picked : "Pick a date"];
             icons: ["\u{F00F6}", "\u{F0B67}", "\u{F0B67}"];
             selected: root.due-pick; picked(i) => { Act.act("todo.due", i); } }
-        Keyboard { x: Theme.pad; y: Theme.keyboard-top; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: "Add";
+        Keyboard { x: Theme.pad; y: Theme.keyboard-top; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: @tr("Add");
             key(k) => { Act.act("todo.key", k); } }
     }
 }

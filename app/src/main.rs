@@ -27,6 +27,7 @@ mod esphome;
 mod glass;
 #[cfg(feature = "gpu")]
 mod glass_gl;
+mod i18n;
 #[cfg(feature = "gpu")]
 mod gpu;
 mod ha;
@@ -4618,6 +4619,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map_err(|e| format!("set_platform: {e:?}"))?;
 
     let ui = AppWindow::new()?;
+    i18n::init(&settings.language);
     UI.with(|u| *u.borrow_mut() = Some(ui.as_weak()));
     // "Change Home Assistant" on the pairing and offline screens: the setup screen with the address in use
     {

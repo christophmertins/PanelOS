@@ -26,8 +26,37 @@ pub fn local_format(epoch: i64, pattern: &str) -> String {
         let mut buf = [0u8; 64];
         let pattern = std::ffi::CString::new(pattern).unwrap();
         let n = libc::strftime(buf.as_mut_ptr().cast(), buf.len(), pattern.as_ptr(), &tm);
-        String::from_utf8_lossy(&buf[..n]).into_owned()
+        let text = String::from_utf8_lossy(&buf[..n]).into_owned();
+        if crate::i18n::german() {
+            return german_dates(text);
+        }
+        text
     }
+}
+
+/// The panel's C library has no German locale; the date names the clocks and
+/// calendars show are translated after strftime instead.
+fn german_dates(text: String) -> String {
+    const FULL: &[(&str, &str)] = &[
+        ("January", "Januar"), ("February", "Februar"), ("March", "März"), ("April", "April"),
+        ("May", "Mai"), ("June", "Juni"), ("July", "Juli"), ("August", "August"),
+        ("September", "September"), ("October", "Oktober"), ("November", "November"), ("December", "Dezember"),
+        ("Monday", "Montag"), ("Tuesday", "Dienstag"), ("Wednesday", "Mittwoch"), ("Thursday", "Donnerstag"),
+        ("Friday", "Freitag"), ("Saturday", "Samstag"), ("Sunday", "Sonntag"),
+    ];
+    const SHORT: &[(&str, &str)] = &[
+        ("Jan", "Jan"), ("Feb", "Feb"), ("Mar", "Mär"), ("Apr", "Apr"), ("May", "Mai"), ("Jun", "Jun"),
+        ("Jul", "Jul"), ("Aug", "Aug"), ("Sep", "Sep"), ("Oct", "Okt"), ("Nov", "Nov"), ("Dec", "Dez"),
+        ("Mon", "Mo"), ("Tue", "Di"), ("Wed", "Mi"), ("Thu", "Do"), ("Fri", "Fr"), ("Sat", "Sa"), ("Sun", "So"),
+    ];
+    let mut out = text;
+    for (from, to) in FULL {
+        out = out.replace(from, to);
+    }
+    for (from, to) in SHORT {
+        out = out.replace(from, to);
+    }
+    out
 }
 
 /// The same with the fraction of the second ("…T14:00:00.250+01:00" → ….25).

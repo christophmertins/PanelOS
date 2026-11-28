@@ -142,7 +142,7 @@ export component VoicePage inherits Rectangle {
                     // the boot line, printed in 200 ms when the view opens
                     Rectangle { height: 20px; clip: true;
                         Rectangle { x: 0; y: 0; height: 20px; width: 436px * clamp(root.ot / 200, 0, 1); clip: true;
-                            Text { x: 0; y: 0; width: 436px; height: 20px; text: "boot: mic ok · ear ok · link ok"; font-family: "DejaVu Sans Mono"; font-size: 14px;
+                            Text { x: 0; y: 0; width: 436px; height: 20px; text: @tr("boot: mic ok · ear ok · link ok"); font-family: "DejaVu Sans Mono"; font-size: 14px;
                                 color: term.ink.with-alpha(0.45); vertical-alignment: center; } } }
                     Text { text: "// " + root.line; font-family: "DejaVu Sans Mono"; font-size: 16px; color: term.ink.with-alpha(0.55); wrap: word-wrap; }
                     Text { text: "> " + (root.heard != "" ? root.heard : "") + (root.listening && root.blink ? "█" : ""); font-family: "DejaVu Sans Mono"; font-size: 19px;
@@ -241,14 +241,14 @@ export component VoicePage inherits Rectangle {
                 visible: self.k > 0.01;
                 x: 20px + 105px * (1 - self.k); y: 43px * (1 - self.k) + 4px * Math.sin(360deg * root.ot / 1500); width: 210px * self.k; height: 86px * self.k;
                 background: #ffffff; border-width: 3px; border-color: #111111; border-radius: self.height / 2;
-                Text { text: "HMM…"; font-size: 30px * parent.k; font-weight: 800; color: #111111; } }
+                Text { text: @tr("HMM…"); font-size: 30px * parent.k; font-weight: 800; color: #111111; } }
         }
         // the error: BZZT! shakes inside a burst of action lines
         if root.state == 4: Rectangle { x: parent.width - 190px; y: 196px; width: 170px; height: 70px;
             for k in 12: Rectangle { property <angle> a: k * 30deg;
                 x: parent.width / 2 + 70px * Math.cos(self.a) - 8px; y: parent.height / 2 + 46px * Math.sin(self.a) - 1.5px; width: 16px; height: 3px; background: #111111;
                 transform-rotation: self.a; }
-            Text { x: root.st < 300 ? 6px * Math.sin(1440deg * root.st / 300) : 0px; text: "BZZT!"; font-size: 54px; font-weight: 900; color: #e03131;
+            Text { x: root.st < 300 ? 6px * Math.sin(1440deg * root.st / 300) : 0px; text: @tr("BZZT!"); font-size: 54px; font-weight: 900; color: #e03131;
                 transform-rotation: root.st < 300 ? 4deg * Math.sin(1080deg * root.st / 300) : 0deg; } }
         if root.left >= 0: Rectangle { x: (parent.width - 180px) / 2; y: parent.height - 30px; width: 180px; height: 12px; background: #fff7d6; border-width: 3px; border-color: #111111;
             Rectangle { x: 3px; y: 3px; width: (parent.width - 6px) * root.left; height: 6px; background: #111111; } }
@@ -289,7 +289,7 @@ export component VoicePage inherits Rectangle {
         // the TRIG lamp: 120 ms on each voice peak
         Rectangle { x: 392px; y: 218px; width: 8px; height: 8px; border-radius: 4px;
             background: (animation-tick() - root.last-peak) < 120ms ? #ff5a3c : #3a1a14; }
-        Text { x: 404px; y: 214px; text: "TRIG"; font-family: "DejaVu Sans Mono"; font-size: 11px; color: #9fb5aa; }
+        Text { x: 404px; y: 214px; text: @tr("TRIG"); font-family: "DejaVu Sans Mono"; font-size: 11px; color: #9fb5aa; }
         VerticalLayout { x: 40px; y: 236px; width: 400px; height: parent.height - 256px; spacing: 10px; alignment: start;
             Text { text: root.line; font-family: "DejaVu Sans Mono"; font-size: 15px; color: scope.trace; wrap: word-wrap; }
             if root.heard != "": Text { text: "IN  › " + root.heard; font-family: "DejaVu Sans Mono"; font-size: 16px; color: #b7c9bf; wrap: word-wrap; }

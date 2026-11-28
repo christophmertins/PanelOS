@@ -156,7 +156,7 @@ export component BrandRooms inherits MenuHost {
     BrandFrame {
         fx: root.menu-x; fy: root.menu-y; fw: root.menu-w; fh: root.menu-h; ax: 1; ay: 0;
         t-in: root.t-in; t-out: root.t-out; leaving: !root.open;
-        Text { x: 16px; y: 6px; height: 32px; text: "Rooms"; font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
+        Text { x: 16px; y: 6px; height: 32px; text: @tr("Rooms"); font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
         Flickable {
             x: 7px; y: 38px; width: root.menu-w - 14px; height: root.menu-h - 38px - 7px;
             viewport-height: grid.preferred-height;
@@ -228,12 +228,12 @@ export component BrandSettings inherits MenuHost {
     BrandFrame {
         fx: root.menu-x; fy: root.menu-y; fw: root.menu-w; fh: root.menu-h; ax: 0.5; ay: 0;
         t-in: root.t-in; t-out: root.t-out; leaving: !root.open; ground: Theme.surface;
-        Text { x: 16px; y: 16px; height: 26px; text: "Thermostat"; font-family: "Space Grotesk"; font-size: 20px; font-weight: 500; color: Theme.text;
+        Text { x: 16px; y: 16px; height: 26px; text: @tr("Thermostat"); font-family: "Space Grotesk"; font-size: 20px; font-weight: 500; color: Theme.text;
             vertical-alignment: center; }
-        Text { x: 16px; y: 54px; height: 19px; text: "Look"; font-size: 14px; font-weight: 500; color: Theme.muted; vertical-alignment: center; }
+        Text { x: 16px; y: 54px; height: 19px; text: @tr("Look"); font-size: 14px; font-weight: 500; color: Theme.muted; vertical-alignment: center; }
         Dropdown { x: 16px; y: 79px; width: root.menu-w - 32px; options: root.data.looks; selected: root.data.look;
             picked(i) => { root.look-picked(i); } }
-        TextButton { x: root.menu-w - 16px - 104px; y: 141px; width: 104px; text: "Done"; primary: true; clicked => { root.close(); } }
+        TextButton { x: root.menu-w - 16px - 104px; y: 141px; width: 104px; text: @tr("Done"); primary: true; clicked => { root.close(); } }
     }
 }
 
@@ -366,11 +366,11 @@ export component LcdRooms inherits MenuHost {
                     x: 8px; y: 8px; width: parent.width - 16px; height: parent.height - 16px;
                     HorizontalLayout {
                         x: 4px; y: 0; width: parent.width - 8px; height: 15px; spacing: 14px;
-                        Text { text: "ZONE"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1d1a14; }
-                        Text { text: "AUTO"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.test ? #1d1a14 : #1d1a1414; }
-                        Text { text: "TIMER"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.test ? #1d1a14 : #1d1a1414; }
+                        Text { text: @tr("ZONE"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1d1a14; }
+                        Text { text: @tr("AUTO"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.test ? #1d1a14 : #1d1a1414; }
+                        Text { text: @tr("TIMER"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.test ? #1d1a14 : #1d1a1414; }
                         Rectangle { horizontal-stretch: 1; }
-                        Text { text: "SELECT"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1d1a14; }
+                        Text { text: @tr("SELECT"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1d1a14; }
                     }
                     Flickable {
                         y: 21px; width: parent.width; height: parent.height - 21px;
@@ -406,19 +406,19 @@ export component LidSettings inherits MenuHost {
     property <color> muted: Theme.dark ? #a9aab0 : #64656b;
     RemotePlastic {
         fx: root.menu-x; fy: root.menu-y; fw: root.menu-w; fh: root.menu-h; t-in: root.t-in; t-out: root.t-out; leaving: !root.open;
-        Text { x: 18px; y: 14px; height: 20px; text: "SETTINGS"; font-size: 13px; font-weight: 700; letter-spacing: 2.5px;
+        Text { x: 18px; y: 14px; height: 20px; text: @tr("SETTINGS"); font-size: 13px; font-weight: 700; letter-spacing: 2.5px;
             color: Theme.dark ? #ecece8 : #1f2024; vertical-alignment: center; }
-        Text { x: parent.width - 18px - self.width; y: 16px; width: self.preferred-width; height: 18px; text: "PNL-T05"; font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+        Text { x: parent.width - 18px - self.width; y: 16px; width: self.preferred-width; height: 18px; text: @tr("PNL-T05"); font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
             color: root.muted; vertical-alignment: center; }
         Rectangle { x: 16px; y: 41px; width: parent.width - 32px; height: 1px; background: root.line; }
-        Text { x: 18px; y: 54px; height: 15px; text: "LOOK"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.muted; vertical-alignment: center; }
+        Text { x: 18px; y: 54px; height: 15px; text: @tr("LOOK"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.muted; vertical-alignment: center; }
         Dropdown {
             x: 16px; y: 75px; width: parent.width - 32px; options: root.data.looks; selected: root.data.look;
             tk-raised: Theme.dark ? #3a3c42 : #e2e1dc; tk-menu: Theme.dark ? #34363b : #f7f6f3; tk-text: Theme.dark ? #ecece8 : #1f2024;
             tk-line: root.line; tk-muted: root.muted; tk-pressed: Theme.dark ? #46484f : #d6d5cf;
             picked(i) => { root.look-picked(i); }
         }
-        TextButton { x: parent.width - 16px - 104px; y: 137px; width: 104px; text: "Done"; primary: true;
+        TextButton { x: parent.width - 16px - 104px; y: 137px; width: 104px; text: @tr("Done"); primary: true;
             tk-text: Theme.dark ? #ecece8 : #1f2024; tk-on-text: Theme.dark ? #1b1c1f : #f2f1ed;
             clicked => { root.close(); } }
         // grip ridges: 132 × 13 px, a 2 px ridge every 5 px
@@ -529,7 +529,7 @@ export component PlateRooms inherits MenuHost {
         x: root.menu-x; width: root.menu-w; height: root.menu-h;
         y: !root.open ? root.menu-y - root.travel * TK.ei(root.t-out / 200)
             : root.e <= 1 ? root.menu-y - root.travel * (1 - root.e) : root.menu-y + Jelly.cap((root.e - 1) * root.travel / 1px, 5) * 1px;
-        Text { x: 22px; y: 14px; width: parent.width - 44px; height: 12px; text: "ZONES"; font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+        Text { x: 22px; y: 14px; width: parent.width - 44px; height: 12px; text: @tr("ZONES"); font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
             color: Theme.dark ? #c9bda9 : #6b5f50; horizontal-alignment: center; vertical-alignment: center; }
         Rectangle { x: 22px; y: 33px; width: parent.width - 44px; height: 1px; background: Theme.dark ? #ffecd21f : #503c2829; }
         Flickable {
@@ -576,17 +576,17 @@ export component DoorSettings inherits MenuHost {
             Rectangle { x: 16px; y: 9px; width: parent.width - 32px; height: 1px; background: Theme.dark ? #fff0dc14 : #ffffff; }
             for k in [0, 1]: RoundedGlass { x: k == 0 ? 56px : parent.width - 56px - 36px; y: 6px; width: 36px; height: 7px; radius: 3px;
                 top: Theme.dark ? #5d5248 : #d9d0c0; bottom: Theme.dark ? #3a322c : #b9ae9c; }
-            Text { x: 22px; y: 24px; width: parent.width - 44px; height: 12px; text: "SETTINGS"; font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+            Text { x: 22px; y: 24px; width: parent.width - 44px; height: 12px; text: @tr("SETTINGS"); font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
                 color: root.print; horizontal-alignment: center; vertical-alignment: center; }
             Rectangle { x: 22px; y: 43px; width: parent.width - 44px; height: 1px; background: root.line; }
-            Text { x: 20px; y: 53px; height: 15px; text: "LOOK"; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.print; vertical-alignment: center; }
+            Text { x: 20px; y: 53px; height: 15px; text: @tr("LOOK"); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: root.print; vertical-alignment: center; }
             Dropdown {
                 x: 18px; y: 74px; width: parent.width - 36px; options: root.data.looks; selected: root.data.look;
                 tk-raised: Theme.dark ? #221c18 : #e3dbc9; tk-menu: Theme.dark ? #2a2420 : #f7f3ea; tk-text: Theme.dark ? #efe6d6 : #3a3128;
                 tk-line: root.line; tk-muted: Theme.dark ? #b3a794 : #7a6d5c; tk-pressed: Theme.dark ? #1a1512 : #d8cfbc;
                 picked(i) => { root.look-picked(i); }
             }
-            TextButton { x: parent.width - 18px - 104px; y: 136px; width: 104px; text: "Done"; primary: true;
+            TextButton { x: parent.width - 18px - 104px; y: 136px; width: 104px; text: @tr("Done"); primary: true;
                 tk-text: Theme.dark ? #efe6d6 : #3a3128; tk-on-text: Theme.dark ? #221c18 : #f2ede1;
                 clicked => { root.close(); } }
             // the shade while it swings
@@ -655,7 +655,7 @@ export component CrtRooms inherits MenuHost {
     changed shown => { if !root.shown { root.cell = -1; root.cursor-on = true; } }
     scr := ArcadeScreen {
         x: root.menu-x; y: root.menu-y; width: root.menu-w; height: root.menu-h;
-        title: "SELECT ROOM"; foot: true; tube: root.tube;
+        title: @tr("SELECT ROOM"); foot: true; tube: root.tube;
         t-in: root.t-in; t-out: root.t-out; leaving: !root.open;
         TouchArea { x: 0; y: 0; width: scr.body-w; height: scr.body-h; }
         Flickable {
@@ -701,7 +701,7 @@ export component CrtOptions inherits MenuHost {
     property <length> h: Math.min(root.need, 350px);
     scr := ArcadeScreen {
         x: root.menu-x; y: 398px - root.h; width: root.menu-w; height: root.h;
-        title: "OPTIONS"; tube: root.tube;
+        title: @tr("OPTIONS"); tube: root.tube;
         t-in: root.t-in; t-out: root.t-out; leaving: !root.open;
         TouchArea { x: 0; y: 0; width: scr.body-w; height: scr.body-h; }
         Flickable {
@@ -729,7 +729,7 @@ export component CrtSettings inherits MenuHost {
     need: scr.head-h + col.preferred-height + scr.foot-h;
     scr := ArcadeScreen {
         x: root.menu-x; y: root.menu-y; width: root.menu-w; height: root.menu-h;
-        title: "SETTINGS"; tube: root.tube;
+        title: @tr("SETTINGS"); tube: root.tube;
         t-in: root.t-in; t-out: root.t-out; leaving: !root.open;
         TouchArea { x: 0; y: 0; width: scr.body-w; height: scr.body-h; }
         Flickable {
@@ -740,7 +740,7 @@ export component CrtSettings inherits MenuHost {
                 width: parent.width; height: self.preferred-height;
                 VerticalLayout {
                     padding-top: 8px; padding-bottom: 8px; padding-left: 2px; padding-right: 2px; spacing: 6px;
-                    ArcadeText { text: "LOOK"; color: #ffffffd1; }
+                    ArcadeText { text: @tr("LOOK"); color: #ffffffd1; }
                     ArcadeBlocks {
                         options: [root.data.looks[0].to-uppercase(), root.data.looks[1].to-uppercase(), root.data.looks[2].to-uppercase(), root.data.looks[3].to-uppercase()];
                         selected: root.data.look; tube: root.tube;
@@ -749,7 +749,7 @@ export component CrtSettings inherits MenuHost {
                 }
                 VerticalLayout {
                     padding-top: 8px; padding-bottom: 8px; padding-left: 2px; padding-right: 2px; spacing: 6px;
-                    ArcadeText { text: "SCENE"; color: #ffffffd1; }
+                    ArcadeText { text: @tr("SCENE"); color: #ffffffd1; }
                     ArcadeBlocks {
                         options: [root.data.scenes[0].to-uppercase(), root.data.scenes[1].to-uppercase(), root.data.scenes[2].to-uppercase(), root.data.scenes[3].to-uppercase()];
                         selected: root.data.scene; tube: root.tube;
@@ -764,7 +764,7 @@ export component CrtSettings inherits MenuHost {
                 }
                 HorizontalLayout {
                     padding-top: 8px; padding-left: 2px; padding-right: 2px; alignment: end;
-                    ArcadeBlock { text: "DONE"; tube: root.tube; clicked => { root.close(); } }
+                    ArcadeBlock { text: @tr("DONE"); tube: root.tube; clicked => { root.close(); } }
                 }
             }
         }

@@ -450,7 +450,7 @@ component QuickMenus inherits Rectangle {
                             background: root.on-shown ? root.tile.tint : #2e3034;
                             drop-shadow-blur: root.on-shown ? 12px : 0px; drop-shadow-color: root.tile.tint.with-alpha(0.6);
                             Rectangle { x: 0; y: parent.height - 2px; width: parent.width; height: 2px; background: #00000066; }
-                            Text { text: "ON"; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: root.on-shown ? #111111 : #6b6f75; }
+                            Text { text: @tr("ON"); font-size: 12px; font-weight: 800; letter-spacing: 1px; color: root.on-shown ? #111111 : #6b6f75; }
                             on-ta := TapArea { x: -4px; y: -4px; width: parent.width + 8px; height: parent.height + 8px; tapped => { root.toggle(); } }
                             if on-ta.pressed: Rectangle { border-radius: 4px; background: #00000033; }
                             if root.dark(0): Rectangle { border-radius: 4px; background: #000000a6; }
@@ -475,9 +475,9 @@ component QuickMenus inherits Rectangle {
                         if !root.cover: Rectangle {
                             x: 358px; y: root.pad-t + (root.dh-in - 46px) / 2; width: 66px; height: 46px; border-radius: 3px;
                             background: pwr.pressed ? #24272b : #1a1c1f; border-width: 2px; border-color: #3a3d42;
-                            Text { y: 9px; width: parent.width; height: 14px; text: "PWR"; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #8a9097;
+                            Text { y: 9px; width: parent.width; height: 14px; text: @tr("PWR"); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #8a9097;
                                 horizontal-alignment: center; vertical-alignment: center; }
-                            Text { y: 24px; width: parent.width; height: 12px; text: "ON"; font-size: 9px; font-weight: 800; letter-spacing: 1px;
+                            Text { y: 24px; width: parent.width; height: 12px; text: @tr("ON"); font-size: 9px; font-weight: 800; letter-spacing: 1px;
                                 color: root.on-shown ? #4cd964 : #3a3d42; horizontal-alignment: center; vertical-alignment: center; }
                             pwr := TapArea { tapped => { root.toggle(); } }
                         }
@@ -624,7 +624,7 @@ component QuickMenus inherits Rectangle {
                     // ================================================================ settings: the look (41: the grid, the
                     // controls, their names and places stay in the integration)
                     if root.kind == 1 && root.look == 0: Text {
-                        x: 16px; y: root.pad-t + 10px; height: 27px; text: "Quick controls";
+                        x: 16px; y: root.pad-t + 10px; height: 27px; text: @tr("Quick controls");
                         font-family: Theme.heading-family; font-size: 20px; font-weight: 500; color: Theme.text; vertical-alignment: center;
                     }
                     if root.kind == 1 && root.look == 1: Rectangle {
@@ -634,14 +634,14 @@ component QuickMenus inherits Rectangle {
                         }
                         if root.settings-tape.width == 0: Rectangle {
                             x: 34px; y: root.pad-t + 7px; width: st.preferred-width + 20px; height: 20px; background: #2456a6;
-                            st := Text { text: "SETTINGS"; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; color: #ffffff; }
+                            st := Text { text: @tr("SETTINGS"); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; color: #ffffff; }
                         }
                         Rectangle { x: 34px; y: root.pad-t + 44px; width: 380px; height: 1px; background: #34363a; }
                     }
                     if root.kind == 1 && root.look == 2: Rectangle {
                         x: (448px - self.width) / 2; y: root.pad-t; width: sp.preferred-width + 24px; height: 28px;
                         border-radius: 2px; background: #111214; border-width: 1px; border-color: #3a3d42;
-                        sp := Text { text: "SETTINGS"; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #ffffff; }
+                        sp := Text { text: @tr("SETTINGS"); font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #ffffff; }
                     }
                     if root.kind == 1: Rectangle {
                         x: 0; y: root.pad-t + root.head-h; width: 448px; height: root.row-fx;
@@ -665,7 +665,7 @@ component QuickMenus inherits Rectangle {
                     }
                     if root.kind == 1 && root.look == 0: TextButton {
                         x: 448px - 16px - 96px; y: root.pad-t + root.head-h + root.row-fx + 6px; width: 96px;
-                        text: "Done"; primary: true; clicked => { root.close(); }
+                        text: @tr("Done"); primary: true; clicked => { root.close(); }
                     }
                     if root.kind == 1 && root.look > 0: Rectangle {
                         x: root.look == 1 ? 448px - 36px - 86px : 448px - 24px - 96px; y: root.pad-t + root.head-h + root.row-fx + 8px;
@@ -750,7 +750,7 @@ export component QuickPage inherits Rectangle {
             font-size: root.title.character-count > 30 ? 15px : root.title.character-count > 24 ? 17px : 20px; font-weight: 700; }
         Rectangle { x: parent.width - 108px; y: 46px; width: 88px; height: 30px; border-radius: 15px;
             background: alloff.pressed ? Theme.text.with-alpha(0.16) : Theme.text.with-alpha(0.08);
-            Text { text: "All off"; font-size: 14px; font-weight: 600; color: Theme.text; }
+            Text { text: @tr("All off"); font-size: 14px; font-weight: 600; color: Theme.text; }
             alloff := TouchArea { clicked => { Act.act("quick.alloff", ""); } } }
         for t[i] in root.tiles: tile := Rectangle {
             property <bool> wide: root.grid == 0 || t.w >= 2;
@@ -972,7 +972,7 @@ export component QuickPage inherits Rectangle {
                 colorize: t.led-known ? t.led : #69db7c; opacity: dk.lit; }
             if dk.lit > 0.001: Image { x: (parent.width - 36px) / 2; y: 0; width: 36px; height: 36px; source: root.lamp-spec; opacity: dk.lit; }
             // painted legends at both ends of the lever's travel
-            Text { x: 0; y: 36px; width: parent.width; text: "ON"; font-size: 9px; font-weight: 800; color: #eceff1d0; horizontal-alignment: center; letter-spacing: 1px; }
+            Text { x: 0; y: 36px; width: parent.width; text: @tr("ON"); font-size: 9px; font-weight: 800; color: #eceff1d0; horizontal-alignment: center; letter-spacing: 1px; }
             if root.lever-frames.length < 9: Image { x: (parent.width - 56px) / 2; y: 44px; width: 56px; height: 84px; source: dk.side-up ? root.toggle-up : root.toggle-down;
                 opacity: t.gone ? 0.45 : 1; }
             if root.lever-frames.length >= 9: Image { x: (parent.width - 56px) / 2; y: 44px + dk.knock; width: 56px; height: 84px;
@@ -986,7 +986,7 @@ export component QuickPage inherits Rectangle {
                 moved => {
                     if Math.abs(self.mouse-x - self.pressed-x) > 8px || Math.abs(self.mouse-y - self.pressed-y) > 8px { dk.dragged = true; }
                     if (!t.on && self.pressed-y - self.mouse-y > 30px) || (t.on && self.mouse-y - self.pressed-y > 30px) { if !dk.throwing { dk.to-up = !t.on; dk.t0 = animation-tick(); dk.sent = false; dk.throwing = true; } } } }
-            Text { x: 0; y: 121px; width: parent.width; text: "OFF"; font-size: 9px; font-weight: 800; color: #eceff1d0; horizontal-alignment: center; letter-spacing: 1px; }
+            Text { x: 0; y: 121px; width: parent.width; text: @tr("OFF"); font-size: 9px; font-weight: 800; color: #eceff1d0; horizontal-alignment: center; letter-spacing: 1px; }
             // the plate: the short name in one line; a long one in smaller letters, then in two lines
             property <string> ptext: (t.label != "" ? t.label : t.name).to-uppercase();
             pm10 := Text { visible: false; text: dk.ptext; font-size: 10px; font-weight: 800; }

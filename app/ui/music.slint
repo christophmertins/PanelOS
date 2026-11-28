@@ -233,7 +233,7 @@ component BarRows inherits Rectangle {
     if root.dur > 0: Text { x: root.bx + root.bw + 12px; y: root.row1 - 10px; width: root.colw; height: 20px; text: "−" + root.mmss(max(0, root.dur - root.pos)); font-size: 13px; color: root.soft; vertical-alignment: center; }
     if root.dur <= 0: Rectangle {
         x: (root.width - 52px) / 2; y: root.row1 - 10px; width: 52px; height: 20px; border-radius: 10px; background: root.fill.with-alpha(0.25);
-        Text { text: "LIVE"; font-size: 11px; font-weight: 700; color: root.ink; horizontal-alignment: center; vertical-alignment: center; }
+        Text { text: @tr("LIVE"); font-size: 11px; font-weight: 700; color: root.ink; horizontal-alignment: center; vertical-alignment: center; }
     }
     // M15: the shade's speaker (27.3): its waves light up one by one with the level
     VolumeIcon { x: root.lpad + root.colw - 22px; y: root.row2 - 11px; width: 22px; height: 22px; v: root.volume; ink: root.soft; }
@@ -861,7 +861,7 @@ export component MusicPage inherits Rectangle {
         Rectangle {
             x: (cs.ox + 6.6 * cs.k) * 1px; y: (cs.oy + 5.4 * cs.k) * 1px; width: 7.6 * cs.k * 1px; height: self.width; border-radius: self.width / 2;
             background: root.acc;
-            Text { text: "A"; font-size: 5.2 * cs.k * 1px; font-weight: 700; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; }
+            Text { text: @tr("A"); font-size: 5.2 * cs.k * 1px; font-weight: 700; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; }
         }
         Marquee { x: (cs.ox + 17.4 * cs.k) * 1px; y: (cs.oy + 5.0 * cs.k) * 1px; width: cs.label-r - self.x - (cs.half ? 12px : (100.4 - 93) * cs.k * 1px + cs.ox * 1px);
             height: 5.8 * cs.k * 1px; text: root.title; font-size: cs.half ? 24px : 4.5 * cs.k * 1px; font-weight: 700; color: #26221d; scroll: root.scroll; speed: root.scroll-speed; }

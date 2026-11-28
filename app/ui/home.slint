@@ -828,7 +828,7 @@ component MusicW inherits Rectangle {
             text: "−" + root.mmss(max(0, root.m.dur - root.pos-live)); font-size: 12px; font-weight: root.sub-weight; color: root.ink.with-alpha(0.92); horizontal-alignment: right; }
         if root.it.w >= 2 && root.m.dur <= 0: Rectangle {
             x: 90px; y: 56px; width: 40px; height: 18px; border-radius: 9px; background: root.acc.with-alpha(0.3);
-            Text { text: "LIVE"; font-size: 10px; font-weight: 700; color: root.ink; horizontal-alignment: center; vertical-alignment: center; }
+            Text { text: @tr("LIVE"); font-size: 10px; font-weight: 700; color: root.ink; horizontal-alignment: center; vertical-alignment: center; }
         }
         // 4 x 1: the player between the times
         if root.it.w >= 4 && root.m.dur > 0: HorizontalLayout {
@@ -1283,13 +1283,13 @@ component WidgetMenu inherits Rectangle {
                 padding-left: 12px; padding-right: 6px; padding-top: 2px; padding-bottom: 6px;
                 spacing: 8px;
                 Text { text: root.name(root.it.kind); font-size: 20px; font-weight: 600; color: #ffffff; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
-                TextButton { text: "Done"; primary: true; width: 88px; height: 40px; tk-text: EditInk.text; tk-on-text: EditInk.on-text;
+                TextButton { text: @tr("Done"); primary: true; width: 88px; height: 40px; tk-text: EditInk.text; tk-on-text: EditInk.on-text;
                     clicked => { Act.act("home.settings-close", ""); } }
             }
             // Sensor: one the panel knows (any sensor in Home Assistant)
             if root.it.kind == 8: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
-                MenuLabel { text: "Sensor"; }
+                MenuLabel { text: @tr("Sensor"); }
                 Dropdown { options: root.sensor-names; selected: root.sensor-sel;
                     tk-raised: EditInk.raised; tk-line: EditInk.line; tk-text: EditInk.text; tk-muted: EditInk.muted; tk-menu: EditInk.raised; tk-pressed: EditInk.pressed;
                     picked(k) => { Act.act("home.set", root.index + ":entity:" + k + ":1"); } }
@@ -1297,7 +1297,7 @@ component WidgetMenu inherits Rectangle {
             // Style: the eleven clock styles
             if root.it.kind == 0: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
-                MenuLabel { text: "Style"; }
+                MenuLabel { text: @tr("Style"); }
                 Dropdown {
                     options: [Words.line("ui.looks.home.6"), Words.line("ui.looks.home.7"), Words.line("ui.looks.home.8"), Words.line("ui.looks.home.9"),
                         Words.line("ui.looks.home.10"), Words.line("ui.looks.home.11"), Words.line("ui.looks.home.12"), Words.line("ui.looks.home.13"),
@@ -1310,7 +1310,7 @@ component WidgetMenu inherits Rectangle {
             // Long titles cut off or scrolling, and how fast (music)
             if root.it.kind == 7: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
-                MenuLabel { text: "Long titles"; }
+                MenuLabel { text: @tr("Long titles"); }
                 Segmented { options: ["Cut off", "Scroll"]; selected: root.scroll ? 1 : 0;
                     tk-raised: EditInk.raised; tk-text: EditInk.text; tk-on-text: EditInk.on-text;
                     picked(k) => { Act.act("home.set", root.index + ":scroll:" + k + ":1"); } }
@@ -1318,7 +1318,7 @@ component WidgetMenu inherits Rectangle {
             if root.scroll: spd := VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
                 property <int> sp: root.it.style > 0 ? root.it.style : 3;
-                MenuLabel { text: "Scroll speed"; }
+                MenuLabel { text: @tr("Scroll speed"); }
                 HorizontalLayout {
                     spacing: 12px;
                     TouchSlider {
@@ -1337,7 +1337,7 @@ component WidgetMenu inherits Rectangle {
             // Colour: eight swatches here, any colour in Home Assistant
             if root.has-colour: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 8px;
-                MenuLabel { text: "Colour"; }
+                MenuLabel { text: @tr("Colour"); }
                 HorizontalLayout {
                     alignment: start;
                     spacing: 10px;
@@ -1354,7 +1354,7 @@ component WidgetMenu inherits Rectangle {
             // Weight: the letters' weight, 100 … 900 (live on the widget while it moves)
             if root.has-weight: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
-                MenuLabel { text: "Weight"; }
+                MenuLabel { text: @tr("Weight"); }
                 HorizontalLayout {
                     spacing: 12px;
                     TouchSlider {
@@ -1377,7 +1377,7 @@ component WidgetMenu inherits Rectangle {
             // the ones added to Home Assistant later too
             if root.it.kind == 10 && root.person-names.length > 0: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 2px;
-                MenuLabel { text: "People"; }
+                MenuLabel { text: @tr("People"); }
                 for r in Math.ceil(root.person-names.length / 2): HorizontalLayout {
                     spacing: 8px;
                     for c in 2: pb := Rectangle {
@@ -1398,7 +1398,7 @@ component WidgetMenu inherits Rectangle {
             if root.it.kind == 10: HorizontalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 8px;
                 min-height: 52px;
-                Text { text: "Profile pictures"; font-size: 15px; color: EditInk.text; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
+                Text { text: @tr("Profile pictures"); font-size: 15px; color: EditInk.text; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
                 VerticalLayout { alignment: center;
                     Toggle { on: !root.on(2); tk-raised: EditInk.raised; tk-line: EditInk.line; tk-knob: EditInk.muted;
                         toggled => { Act.act("home.set", root.index + ":opt:2:1"); } } }
@@ -1406,7 +1406,7 @@ component WidgetMenu inherits Rectangle {
             // Show: what the widget adds (two columns, each a checkbox with its name)
             if root.bit-names.length > 0: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 2px;
-                MenuLabel { text: "Show"; }
+                MenuLabel { text: @tr("Show"); }
                 for r in Math.ceil(root.bit-names.length / 2): HorizontalLayout {
                     spacing: 8px;
                     for c in 2: cb := Rectangle {
@@ -1426,12 +1426,12 @@ component WidgetMenu inherits Rectangle {
             // Layer: Back / Forward when it lies on another widget (the later one lies on top)
             if root.layer-back || root.layer-fwd: VerticalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 6px;
-                MenuLabel { text: "Layer"; }
+                MenuLabel { text: @tr("Layer"); }
                 HorizontalLayout {
                     spacing: 8px;
-                    TextButton { text: "Back"; horizontal-stretch: 1; opacity: root.layer-back ? 1 : 0.4; tk-raised: EditInk.raised; tk-pressed: EditInk.pressed; tint: EditInk.text;
+                    TextButton { text: @tr("Back"); horizontal-stretch: 1; opacity: root.layer-back ? 1 : 0.4; tk-raised: EditInk.raised; tk-pressed: EditInk.pressed; tint: EditInk.text;
                         clicked => { if root.layer-back { Act.act("home.layer", root.index + ":-1"); } } }
-                    TextButton { text: "Forward"; horizontal-stretch: 1; opacity: root.layer-fwd ? 1 : 0.4; tk-raised: EditInk.raised; tk-pressed: EditInk.pressed; tint: EditInk.text;
+                    TextButton { text: @tr("Forward"); horizontal-stretch: 1; opacity: root.layer-fwd ? 1 : 0.4; tk-raised: EditInk.raised; tk-pressed: EditInk.pressed; tint: EditInk.text;
                         clicked => { if root.layer-fwd { Act.act("home.layer", root.index + ":1"); } } }
                 }
             }
@@ -1439,7 +1439,7 @@ component WidgetMenu inherits Rectangle {
             if root.has-tap: HorizontalLayout {
                 padding: 8px; padding-left: 10px; padding-right: 10px; spacing: 8px;
                 min-height: 52px;
-                Text { text: "Opens on tap"; font-size: 15px; color: EditInk.text; vertical-alignment: center; wrap: word-wrap; }
+                Text { text: @tr("Opens on tap"); font-size: 15px; color: EditInk.text; vertical-alignment: center; wrap: word-wrap; }
                 VerticalLayout { alignment: center; GlassButton { icon: "\u{F02FD}"; size: 32px; on: root.tip; clicked => { root.tip = !root.tip; } } }
                 Rectangle { horizontal-stretch: 1; }
                 VerticalLayout { alignment: center;
@@ -1517,7 +1517,7 @@ export component HomeGrid inherits Rectangle {
     in property <[bool]> free;            // … the cells no widget covers (16, row by row)
     in property <bool> lock;              // long press with panel editing allowed: the lock dialog
     in property <float> lock-p;           // the lock's ring shown filled to (0..1; holding the lock fills it too)
-    in property <string> lock-title: "Redecorating again?";
+    in property <string> lock-title: @tr("Redecorating again?");
     in property <string> lock-sub: "Hold the lock to start editing.";
     in property <int> settings: -1;       // panel: the widget whose menu is open
     in property <bool> layer-back;        // … it lies on a widget added before it
@@ -1665,7 +1665,7 @@ export component HomeGrid inherits Rectangle {
     }
     if root.editing && !root.ha-mode && !root.place: Rectangle {
         x: root.width - 16px - 96px; y: root.height - 46px; width: 96px; height: 36px; border-radius: 18px; background: done-ta.pressed ? #dedad1 : #F5F3EE;
-        Text { text: "Done"; font-size: 15px; font-weight: 600; color: #101114; horizontal-alignment: center; vertical-alignment: center; }
+        Text { text: @tr("Done"); font-size: 15px; font-weight: 600; color: #101114; horizontal-alignment: center; vertical-alignment: center; }
         done-ta := TouchArea { y: -4px; height: 44px; clicked => { Act.act("home.done", ""); } }
     }
     if root.editing && root.info && !root.ha-mode && !root.menu-open && !root.place: InfoPop {
@@ -1704,7 +1704,7 @@ export component HomeGrid inherits Rectangle {
             property <length> h: self.head-h + bg-host.rows-h + self.foot-h;
             x: 16px; y: Math.max(48px, 422px - self.h); width: 448px; height: self.h;
             tube: root.tubes[Math.max(0, Math.min(3, root.fl-scene))];
-            title: "BACKGROUND";
+            title: @tr("BACKGROUND");
             foot: true;
             leaving: !bg-host.open;
             t-in: bg-host.t-in; t-out: bg-host.t-out;
@@ -1714,12 +1714,12 @@ export component HomeGrid inherits Rectangle {
                 if bg-host.tip: Rectangle {
                     height: tip-t.preferred-height + 14px;
                     border-width: 2px; border-color: root.tubes[Math.max(0, Math.min(3, root.fl-scene))];
-                    tip-t := Text { x: 8px; width: parent.width - 16px; text: "GLOW UP: NEON LETTERS · JOYRIDE: CARS ON THE FLOOR"; font-family: "Press Start 2P"; font-size: 9px;
+                    tip-t := Text { x: 8px; width: parent.width - 16px; text: @tr("GLOW UP: NEON LETTERS · JOYRIDE: CARS ON THE FLOOR"); font-family: "Press Start 2P"; font-size: 9px;
                         color: #ffffff; wrap: word-wrap; vertical-alignment: center; }
                 }
                 VerticalLayout {
                     padding-top: 6px; padding-bottom: 6px; spacing: 6px;
-                    Text { text: "SCENE"; font-family: "Press Start 2P"; font-size: 9px; color: #ffffffd1; }
+                    Text { text: @tr("SCENE"); font-family: "Press Start 2P"; font-size: 9px; color: #ffffffd1; }
                     ArcadeBlocks { options: ["SUNSET", "CITY", "BEACH", "STARS"]; selected: root.fl-scene; tube: root.tubes[Math.max(0, Math.min(3, root.fl-scene))];
                         picked(k) => { Act.act("home.scene", k); } }
                 }
@@ -1734,7 +1734,7 @@ export component HomeGrid inherits Rectangle {
                             width: 22px; height: 22px;
                             border-width: 2px; border-color: root.tubes[Math.max(0, Math.min(3, root.fl-scene))];
                             background: bg-host.tip ? root.tubes[Math.max(0, Math.min(3, root.fl-scene))] : transparent;
-                            Text { text: "i"; font-family: "Press Start 2P"; font-size: 10px; color: bg-host.tip ? #14062a : #ffffff; horizontal-alignment: center; vertical-alignment: center; }
+                            Text { text: @tr("i"); font-family: "Press Start 2P"; font-size: 10px; color: bg-host.tip ? #14062a : #ffffff; horizontal-alignment: center; vertical-alignment: center; }
                             TouchArea { x: -11px; y: -11px; width: 44px; height: 44px; clicked => { bg-host.tip = !bg-host.tip; } }
                         }
                     }
@@ -1767,15 +1767,15 @@ export component HomeGrid inherits Rectangle {
     property <HomeItem> pv-sensor1: { kind: 8, w: 1, h: 1, style: -1, accent: root.accent, weight: 600, opts: 2, neon: true };
     // without a running timer or anyone in Home Assistant the previews show made-up ones (the People preview shows
     // group 0: everyone, the ones away too)
-    property <[TimerInfo]> pv-timers: root.timers.length > 0 ? root.timers : [{ label: "Pasta", text: "7:42", tint: #ffb21e, fr: 0.62, index: 0 }];
+    property <[TimerInfo]> pv-timers: root.timers.length > 0 ? root.timers : [{ label: @tr("Pasta"), text: "7:42", tint: #ffb21e, fr: 0.62, index: 0 }];
     property <[Person]> pv-people-list: root.people.length > 0 ? root.people
         : [{ initials: "AN", home: true, tint: #3b82f6, group: 0, at: 0, n: 3 }, { initials: "BE", home: true, tint: #22a06b, group: 0, at: 1, n: 3 },
             { initials: "CS", home: false, tint: #a855f7, group: 0, at: 2, n: 3 }];
     property <bool> has-sensor: root.sensor-demo.name != "";
     property <bool> music-active: root.music.active;
     property <HomeMusic> pv-music-data: root.music.active ? root.music
-        : { title: "Summer Lights", artist: "The Night Drive", player: "Living room", active: true, playing: true, pos: 74, dur: 236, accent: root.accent };
-    property <HomeEvent> pv-event-data: root.event.title != "" ? root.event : { title: "Dentist", time: "15:00 – 15:45", rel: "in 33 min", tint: #4c8dff };
+        : { title: @tr("Summer Lights"), artist: "The Night Drive", player: "Living room", active: true, playing: true, pos: 74, dur: 236, accent: root.accent };
+    property <HomeEvent> pv-event-data: root.event.title != "" ? root.event : { title: @tr("Dentist"), time: "15:00 – 15:45", rel: "in 33 min", tint: #4c8dff };
     // the previews' places in the card (it is 448 px wide, the previews are cells of 112 x 98): what a tap adds
     // ("kind:style:w:h:opts", the sensor widget adds its sensor's place among the choices)
     property <length> pv-extra-y: 1162px;
@@ -1836,13 +1836,13 @@ export component HomeGrid inherits Rectangle {
             drop-shadow-blur: 24px; drop-shadow-color: #00000070; drop-shadow-offset-y: 8px;
             clip: true;
             TouchArea { }
-            Text { x: 18px; y: 14px; height: 40px; text: "Add widget"; font-size: 20px; font-weight: 600; color: #ffffff; vertical-alignment: center; }
+            Text { x: 18px; y: 14px; height: 40px; text: @tr("Add widget"); font-size: 20px; font-weight: 600; color: #ffffff; vertical-alignment: center; }
             GlassButton { x: parent.width - 98px; y: 14px; icon: "\u{F02FD}"; on: add-host.tip; clicked => { add-host.tip = !add-host.tip; } }
             GlassButton { x: parent.width - 52px; y: 14px; icon: "\u{F0156}"; clicked => { Act.act("home.add-close", ""); } }
             property <length> top: add-host.tip ? 100px : 62px;
             if add-host.tip: Rectangle {
                 x: 12px; y: 60px; width: parent.width - 24px; height: 32px; border-radius: 10px; background: #ffffff14;
-                Text { x: 10px; width: parent.width - 20px; text: "Tap one, then choose its place"; font-size: 13px; color: #ffffffcc; vertical-alignment: center; wrap: word-wrap; }
+                Text { x: 10px; width: parent.width - 20px; text: @tr("Tap one, then choose its place"); font-size: 13px; color: #ffffffcc; vertical-alignment: center; wrap: word-wrap; }
             }
             Flickable {
                 y: parent.top; height: parent.height - parent.top;

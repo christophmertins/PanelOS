@@ -81,7 +81,7 @@ export component WatchSettings inherits Rectangle {
                 // plain: the brand settings card
                 if root.lk == 0: Rectangle { border-radius: 14px; background: Theme.surface; border-width: 1px; border-color: Theme.outline;
                     drop-shadow-blur: 24px; drop-shadow-offset-y: 10px; drop-shadow-color: #00000073; }
-                if root.lk == 0: Text { x: 16px; y: 12px; height: 32px; text: "Alarms & timers"; font-family: "Space Grotesk"; font-size: 20px; font-weight: 500;
+                if root.lk == 0: Text { x: 16px; y: 12px; height: 32px; text: @tr("Alarms & timers"); font-family: "Space Grotesk"; font-size: 20px; font-weight: 500;
                     color: Theme.text; vertical-alignment: center; }
                 // chronograph: brushed steel, an engraved double ring, four screw lugs, engraved print
                 if root.lk == 1: Rectangle { border-radius: 24px; drop-shadow-blur: 28px; drop-shadow-offset-y: 14px; drop-shadow-color: #0000008c;
@@ -102,18 +102,18 @@ export component WatchSettings inherits Rectangle {
                         Path { x: (-0.4 + 1.6 * host.glint) * parent.width - 70px; y: 0; width: 140px; height: parent.height; viewbox-width: 140; viewbox-height: 100;
                             fill: #ffffff99; opacity: 1 - host.glint * 0.3; commands: "M 60 0 L 134 0 L 80 100 L 6 100 Z"; } }
                 }
-                if root.lk == 1: InkText { x: 40px; y: 20px; width: parent.width - 80px; text: "SETTINGS"; ink: #262a2f; size: 15px; weight: 700; spacing: 3px;
+                if root.lk == 1: InkText { x: 40px; y: 20px; width: parent.width - 80px; text: @tr("SETTINGS"); ink: #262a2f; size: 15px; weight: 700; spacing: 3px;
                     emboss: #ffffff99; align: center; }
-                if root.lk == 1: InkText { x: 40px; y: 42px; width: parent.width - 80px; text: "STAINLESS STEEL · WATER RESISTANT 50 M"; ink: #4b5056; size: 8.5px;
+                if root.lk == 1: InkText { x: 40px; y: 42px; width: parent.width - 80px; text: @tr("STAINLESS STEEL · WATER RESISTANT 50 M"); ink: #4b5056; size: 8.5px;
                     weight: 700; spacing: 1.5px; emboss: #ffffff80; align: center; }
                 // timing tower: the black board, a purple header stripe with a green LIVE tag
                 if root.lk == 2: Rectangle { border-radius: 10px; background: #0b0c0f; border-width: 1px; border-color: #ffffff0f;
                     drop-shadow-blur: 28px; drop-shadow-offset-y: 14px; drop-shadow-color: #00000099;
                     Rectangle { x: 0; y: 0; width: parent.width; height: 36px; border-top-left-radius: 10px; border-top-right-radius: 10px;
                         background: @linear-gradient(90deg, #a24bff 0%, #6a2bd1 100%);
-                        Text { x: 14px; text: "SETTINGS"; font-size: 14px; font-weight: 800; font-italic: true; letter-spacing: 2px; color: #ffffff; vertical-alignment: center; }
+                        Text { x: 14px; text: @tr("SETTINGS"); font-size: 14px; font-weight: 800; font-italic: true; letter-spacing: 2px; color: #ffffff; vertical-alignment: center; }
                         Rectangle { x: parent.width - 14px - 40px; y: 10px; width: 40px; height: 17px; border-radius: 3px; background: #22c55e;
-                            Text { text: "LIVE"; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #04140a; horizontal-alignment: center; vertical-alignment: center; } } } }
+                            Text { text: @tr("LIVE"); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #04140a; horizontal-alignment: center; vertical-alignment: center; } } } }
                 // LCD watch: the black resin case with its printed button names, the grey-green LCD inside
                 if root.lk == 3: Rectangle { border-radius: 28px; background: @linear-gradient(180deg, #1c1d20 0%, #0e0f10 100%);
                     drop-shadow-blur: 28px; drop-shadow-offset-y: 14px; drop-shadow-color: #00000099;
@@ -128,9 +128,9 @@ export component WatchSettings inherits Rectangle {
                         Rectangle { border-radius: 12px; background: @linear-gradient(160deg, #ffffff2e 0%, #ffffff00 50%, #0000000f 100%); }
                         Rectangle { x: 12px; y: 0; width: parent.width - 24px; height: 4px; background: #00000026; }
                         Rectangle { x: 14px; y: 10px; width: parent.width - 28px; height: 24px; opacity: host.lcd-ink;
-                            Text { x: 0; width: 120px; text: "SET"; font-size: 16px; font-weight: 800; letter-spacing: 3px; color: #1e2418;
+                            Text { x: 0; width: 120px; text: @tr("SET"); font-size: 16px; font-weight: 800; letter-spacing: 3px; color: #1e2418;
                                 horizontal-alignment: left; vertical-alignment: center; }
-                            Text { x: parent.width - 60px; width: 60px; text: "CHR"; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #1e2418b3;
+                            Text { x: parent.width - 60px; width: 60px; text: @tr("CHR"); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #1e2418b3;
                                 horizontal-alignment: right; vertical-alignment: center; }
                             Rectangle { y: parent.height + 2px; height: 2px; background: #1e2418b3; } } } }
                 // nixie: walnut under a dark veil, a soft inner shadow, the brass plate with SETTINGS engraved
@@ -141,8 +141,8 @@ export component WatchSettings inherits Rectangle {
                 if root.lk == 4: Rectangle { x: (parent.width - 132px) / 2; y: 16px; width: 132px; height: 26px; border-radius: 4px;
                     background: @linear-gradient(180deg, #e6c47c 0%, #b48a40 55%, #8f6a2c 100%); drop-shadow-blur: 4px; drop-shadow-offset-y: 2px; drop-shadow-color: #00000080;
                     Rectangle { x: 4px; y: 0; width: parent.width - 8px; height: 1px; background: #fff0c899; }
-                    Text { y: 1px; text: "SETTINGS"; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #ffebbe59; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { text: "SETTINGS"; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #3a2a10; horizontal-alignment: center; vertical-alignment: center; } }
+                    Text { y: 1px; text: @tr("SETTINGS"); font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #ffebbe59; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { text: @tr("SETTINGS"); font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #3a2a10; horizontal-alignment: center; vertical-alignment: center; } }
                 TouchArea { }
                 Flickable {
                     x: root.side; y: root.top; width: parent.width - 2 * root.side; height: parent.height - root.top - root.bottom;
@@ -169,7 +169,7 @@ export component WatchSettings inherits Rectangle {
                         WatchRow { look: 0; k: root.lk == 2 && !host.leaving ? MenuMotion.eo((host.ti - 180) / 180) : 1;
                             HorizontalLayout { padding-top: 8px; padding-right: root.lk == 2 ? 2px : 0px;
                                 Rectangle { horizontal-stretch: 1; }
-                                TextButton { width: 116px; text: "Done"; primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save; clicked => { root.open = false; } } } }
+                                TextButton { width: 116px; text: @tr("Done"); primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save; clicked => { root.open = false; } } } }
                     }
                 }
             }

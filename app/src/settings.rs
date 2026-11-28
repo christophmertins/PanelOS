@@ -58,6 +58,8 @@ pub struct Settings {
     pub child_lock: bool,
     /// The time format of every clock time the panel shows: true 24-hour, false 12-hour.
     pub time_24h: bool,
+    /// "de", "en" or "" (the system locale, then English).
+    pub language: String,
 }
 
 /// What the web view shows in dashboard mode.
@@ -204,6 +206,7 @@ impl Default for Settings {
             touch_offset: (0.0, 0.0),
             child_lock: false,
             time_24h: true,
+            language: String::new(),
         }
     }
 }

@@ -264,7 +264,7 @@ component RadioTime inherits Rectangle {
         if root.h12: Rectangle { x: 12px; y: 18px; width: 22px; height: 30px;
             Rectangle { x: 7px; y: 4px; width: 7px; height: 7px; border-radius: 3.5px; background: root.h >= 12 && root.led == 2 ? #ff2a1a : #3a0c08;
                 drop-shadow-blur: root.h >= 12 && root.led == 2 ? 5px : 0px; drop-shadow-color: #ff2a1acc; }
-            Text { y: 14px; width: 22px; text: "PM"; font-size: 9px; font-weight: 700; letter-spacing: 1px; horizontal-alignment: center;
+            Text { y: 14px; width: 22px; text: @tr("PM"); font-size: 9px; font-weight: 700; letter-spacing: 1px; horizontal-alignment: center;
                 color: root.h >= 12 && root.led == 2 ? #ff2a1a : #5a1a12; } }
         Rectangle { x: 14px + root.pm-w; y: 10px; width: 160px; height: 46px; opacity: root.led == 0 ? 0 : root.led == 1 ? 0.45 : 1;
             Seg7 { x: 0; y: 0; d: root.led == 1 ? 8 : root.hh >= 10 ? Math.floor(root.hh / 10) : -1; x0: 0; y0: 0; w: 26; h: 46; t: 6; slant: 0.06; ink: #ff2a1a; }
@@ -343,18 +343,18 @@ component AlarmForm inherits VerticalLayout {
     if root.info: VerticalLayout { padding-top: 8px;
         Rectangle { border-radius: 12px; background: root.ink.raised; height: nt.preferred-height + 20px;
             nt := Text { x: 12px; width: parent.width - 24px; height: parent.height; wrap: word-wrap; font-size: 13px; color: root.ink.text; vertical-alignment: center;
-                text: "Music from Music Assistant or a sound of your own: pick it for this alarm in Home Assistant and it shows up here."; } } }
+                text: @tr("Music from Music Assistant or a sound of your own: pick it for this alarm in Home Assistant and it shows up here."); } } }
     Rectangle { height: 10px; }
     // the label: a tap opens the keyboard
     Rectangle { height: 44px; border-radius: 14px; background: root.ink.raised;
         Icon { x: 14px; width: 22px; text: "\u{F04FC}"; font-size: 19px; color: root.ink.muted; }
-        Text { x: 46px; width: parent.width - 60px; text: root.label != "" ? root.label : "Label"; font-size: 16px;
+        Text { x: 46px; width: parent.width - 60px; text: root.label != "" ? root.label : @tr("Label"); font-size: 16px;
             color: root.label != "" ? root.ink.text : root.ink.muted; vertical-alignment: center; overflow: elide; }
         TouchArea { clicked => { Act.act("alarm.label", ""); } } }
     Rectangle { height: root.tight ? 10px : 12px; }
     HorizontalLayout {
         spacing: 10px;
-        if !root.is-new: TextButton { width: 116px; text: "Delete"; tint: root.ink.danger-text; tk-raised: root.ink.danger; tk-pressed: root.ink.pressed;
+        if !root.is-new: TextButton { width: 116px; text: @tr("Delete"); tint: root.ink.danger-text; tk-raised: root.ink.danger; tk-pressed: root.ink.pressed;
             clicked => { Act.act("alarm.delete", ""); } }
         Rectangle { horizontal-stretch: 1; }
         // the radio's SET key: light plastic with a red LED
@@ -364,9 +364,9 @@ component AlarmForm inherits VerticalLayout {
                 Rectangle { x: 20px; y: 1px; width: parent.width - 40px; height: 1px; background: #ffffff99; }
                 HorizontalLayout { alignment: center; spacing: 8px;
                     VerticalLayout { alignment: center; Rectangle { width: 6px; height: 6px; border-radius: 3px; background: #ff2a1a; drop-shadow-blur: 5px; drop-shadow-color: #ff2a1ae6; } }
-                    Text { text: "Set"; font-size: 16px; font-weight: 600; color: #1b1c1f; vertical-alignment: center; } } }
+                    Text { text: @tr("Set"); font-size: 16px; font-weight: 600; color: #1b1c1f; vertical-alignment: center; } } }
             sta := TouchArea { clicked => { Act.act("alarm.save", ""); } } }
-        if !root.radio: TextButton { width: 116px; text: "Save"; primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save;
+        if !root.radio: TextButton { width: 116px; text: @tr("Save"); primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save;
             clicked => { Act.act("alarm.save", ""); } }
     }
 }
@@ -635,7 +635,7 @@ export component AlarmSettings inherits Rectangle {
                                 picked(i) => { if i != root.lk { Act.act("alarms.look", i); root.open = false; root.reopen = true; } } } }
                         HorizontalLayout { padding-top: 8px;
                             Rectangle { horizontal-stretch: 1; }
-                            TextButton { width: 116px; text: "Done"; primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save; clicked => { root.open = false; } } }
+                            TextButton { width: 116px; text: @tr("Done"); primary: true; tk-text: root.ink.save; tk-on-text: root.ink.on-save; clicked => { root.open = false; } } }
                     }
                 }
             }
@@ -652,9 +652,9 @@ component RingButtons inherits Rectangle {
     in property <color> line: transparent;
     in property <length> stop-y: 330px;
     Rectangle { x: 130px; y: root.stop-y; width: 220px; height: 48px; border-radius: 24px; background: root.stop-bg;
-        Text { text: "Stop"; font-size: 20px; font-weight: 700; color: root.stop-ink; horizontal-alignment: center; vertical-alignment: center; } }
+        Text { text: @tr("Stop"); font-size: 20px; font-weight: 700; color: root.stop-ink; horizontal-alignment: center; vertical-alignment: center; } }
     Rectangle { x: 170px; y: 392px; width: 140px; height: 44px; border-radius: 22px; background: root.snooze-bg; border-width: root.line == transparent ? 0px : 1.5px; border-color: root.line;
-        Text { text: "Snooze 9 min"; font-size: 16px; font-weight: 600; color: root.snooze-ink; horizontal-alignment: center; vertical-alignment: center; } }
+        Text { text: @tr("Snooze 9 min"); font-size: 16px; font-weight: 600; color: root.snooze-ink; horizontal-alignment: center; vertical-alignment: center; } }
 }
 
 // The alarm rings in its look's own way (spec 24.5-24.8); the plain look keeps the brand ringing screen. Stop: a tap
@@ -721,9 +721,9 @@ export component AlarmRing inherits Rectangle {
             commands: "M 0 362 C 90 352 160 366 240 364 C 330 362 400 350 480 356 L 480 480 L 0 480 Z"; }
         Text { x: 0; y: 70px; width: 480px; height: 110px; text: root.time; font-family: "Space Grotesk"; font-size: Clock.h24 ? 104px : 84px; font-weight: 500;
             letter-spacing: -2px; color: sky.ink; horizontal-alignment: center; vertical-alignment: center; }
-        Text { x: 24px; y: 180px; width: 432px; height: 30px; text: root.label != "" ? root.label : "Good morning"; font-size: 22px; font-weight: 600; color: sky.ink;
+        Text { x: 24px; y: 180px; width: 432px; height: 30px; text: root.label != "" ? root.label : @tr("Good morning"); font-size: 22px; font-weight: 600; color: sky.ink;
             horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; }
-        if root.label != "": Text { x: 0; y: 214px; width: 480px; height: 24px; text: "Good morning"; font-size: 16px; color: sky.ink.with-alpha(0.75);
+        if root.label != "": Text { x: 0; y: 214px; width: 480px; height: 24px; text: @tr("Good morning"); font-size: 16px; color: sky.ink.with-alpha(0.75);
             horizontal-alignment: center; vertical-alignment: center; }
         RingButtons { stop-y: 330px; stop-bg: sky.bright ? #101114 : #F5F3EE; stop-ink: sky.bright ? #F5F3EE : #101114;
             snooze-bg: sky.bright ? #10111426 : #F5F3EE2e; snooze-ink: sky.ink; }
@@ -747,7 +747,7 @@ export component AlarmRing inherits Rectangle {
         // the snooze bar in Signal, pulsing
         Rectangle { x: 30px + 90px; y: radio.ry + 1px; width: 240px; height: 17px; border-top-left-radius: 8px; border-top-right-radius: 8px;
             background: #FF4A1C.mix(#c8320c, 0.6 + 0.4 * root.pulse);
-            Text { text: "SNOOZE"; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } }
+            Text { text: @tr("SNOOZE"); font-size: 10px; font-weight: 700; letter-spacing: 3px; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } }
         Rectangle { x: 0; y: radio.ry - 98px; width: 480px; height: 480px; opacity: radio.on ? 1 : 0.08;
             Seg7 { d: radio.sh >= 10 ? Math.floor(radio.sh / 10) : -1; x0: 234; y0: 152; w: 34; h: 62; t: 7; slant: 0; gap: 0.2; ghost: false; ink: #ff2d1a; off: #2a0c09; }
             Seg7 { d: Math.mod(radio.sh, 10); x0: 274; y0: 152; w: 34; h: 62; t: 7; slant: 0; gap: 0.2; ghost: false; ink: #ff2d1a; off: #2a0c09; }
@@ -756,9 +756,9 @@ export component AlarmRing inherits Rectangle {
             Rectangle { x: 311px; y: 170px; width: 8px; height: 8px; border-radius: 4px; background: #ff2d1a; }
             Rectangle { x: 309px; y: 202px; width: 8px; height: 8px; border-radius: 4px; background: #ff2d1a; }
             if !Clock.h24: Rectangle { x: 216px; y: 154px; width: 8px; height: 8px; border-radius: 4px; background: radio.hh >= 12 ? #ff2d1a : #3a1410; }
-            if !Clock.h24: Text { x: 210px; y: 164px; width: 20px; text: "PM"; font-size: 8px; font-weight: 700; color: radio.hh >= 12 ? #ff2d1a : #3a1410; horizontal-alignment: center; }
+            if !Clock.h24: Text { x: 210px; y: 164px; width: 20px; text: @tr("PM"); font-size: 8px; font-weight: 700; color: radio.hh >= 12 ? #ff2d1a : #3a1410; horizontal-alignment: center; }
         }
-        Text { x: 20px; y: radio.ry + 244px; width: 440px; height: 28px; text: root.label != "" ? root.label : "Good morning"; font-size: 18px; font-weight: 600;
+        Text { x: 20px; y: radio.ry + 244px; width: 440px; height: 28px; text: root.label != "" ? root.label : @tr("Good morning"); font-size: 18px; font-weight: 600;
             color: root.fg; horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; }
         RingButtons { stop-y: 336px; stop-bg: #FF4A1C; stop-ink: #ffffff; snooze-bg: root.fg.with-alpha(0.12); snooze-ink: root.fg; }
     }
@@ -790,7 +790,7 @@ export component AlarmRing inherits Rectangle {
         Rectangle { x: (dial.px(root.hour, 112) - 10.5) * 1px; y: (dial.py(root.hour, 112) - 10.5) * 1px; width: 21px; height: 21px; border-radius: 10.5px; background: root.tint; }
         Text { x: 150px; y: 154px; width: 180px; height: 44px; text: root.time; font-family: "Space Grotesk"; font-size: Clock.h24 ? 38px : 30px; font-weight: 500;
             color: root.fg; horizontal-alignment: center; vertical-alignment: center; }
-        Text { x: 150px; y: 198px; width: 180px; height: 22px; text: "Good morning"; font-size: 14px; font-weight: 600; color: dial.faint; horizontal-alignment: center; vertical-alignment: center; }
+        Text { x: 150px; y: 198px; width: 180px; height: 22px; text: @tr("Good morning"); font-size: 14px; font-weight: 600; color: dial.faint; horizontal-alignment: center; vertical-alignment: center; }
         if root.label != "": Text { x: 20px; y: 46px; width: 440px; height: 26px; text: root.label; font-size: 18px; font-weight: 600; color: root.fg;
             horizontal-alignment: center; vertical-alignment: center; wrap: word-wrap; }
         RingButtons { stop-y: 336px; stop-bg: root.tint; stop-ink: #ffffff; snooze-bg: root.fg.with-alpha(0.12); snooze-ink: root.fg; }

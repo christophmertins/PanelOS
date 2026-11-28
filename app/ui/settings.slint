@@ -303,12 +303,12 @@ export component SettingsLayer inherits Rectangle {
                     // brightness with its Auto box (the sun shows a small A while Auto sets the level)
                     Rectangle { x: 0; y: 6px + 56px * root.e; width: parent.width; height: 44px;
                         SunIcon { x: 20px; y: 9px; v: root.brightness; }
-                        if root.auto-bright: Text { x: 36px; y: 26px; width: 12px; height: 12px; text: "A"; font-size: 10px; font-weight: 700; color: Brand.signal;
+                        if root.auto-bright: Text { x: 36px; y: 26px; width: 12px; height: 12px; text: @tr("A"); font-size: 10px; font-weight: 700; color: Brand.signal;
                             horizontal-alignment: center; vertical-alignment: center; }
                         TouchSlider { x: 62px; y: 0; width: 322px; value: root.brightness;
                             changed(v, final) => { Act.act(final ? "set.brightness.done" : "set.brightness", Math.max(0.01, v)); } }
                         CheckBox { x: 394px; y: 11px; checked: root.auto-bright; toggled => { Act.act("set.auto", ""); } }
-                        Text { x: 422px; y: 0; width: 44px; height: 44px; text: "Auto"; font-size: 13px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
+                        Text { x: 422px; y: 0; width: 44px; height: 44px; text: @tr("Auto"); font-size: 13px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
                         TapArea { x: 388px; y: 0; width: 80px; height: 44px; tapped => { Act.act("set.auto", ""); } }
                     }
                     // the second step: volume (0 = the speaker off; its mark appears)
@@ -350,7 +350,7 @@ export component SettingsLayer inherits Rectangle {
                                 text: root.theme-mode == 2 ? "\u{F00E1}" : root.theme-mode == 1 ? "\u{F0594}" : "\u{F05A8}"; font-size: 26px; color: Brand.text; }
                         }
                     }
-                    dnd-tile := ShadeTile { x: 244px; y: fl.ty; height: fl.th; label-k: root.e2; on: root.dnd; label: "Do not disturb"; clicked => { Act.act("set.dnd", ""); }
+                    dnd-tile := ShadeTile { x: 244px; y: fl.ty; height: fl.th; label-k: root.e2; on: root.dnd; label: @tr("Do not disturb"); clicked => { Act.act("set.dnd", ""); }
                         // the moon fills from left to right when it turns on and empties the same way (200 ms)
                         property <float> fill: root.dnd ? 1 : 0;
                         animate fill { duration: 200ms; easing: ease-in-out; }
@@ -358,7 +358,7 @@ export component SettingsLayer inherits Rectangle {
                         Rectangle { x: (parent.width - 30px) / 2; y: fl.iy; width: 30px * dnd-tile.fill; height: 30px; clip: true;
                             Icon { x: 0; y: 0; width: 30px; height: 30px; text: "\u{F0F65}"; font-size: 26px; color: root.dnd ? Brand.signal : Brand.text; } }
                     }
-                    ShadeTile { x: 356px; y: fl.ty; height: fl.th; label-k: root.e2; on: false; label: "Screen off"; clicked => { Act.act("set.sleep", ""); }
+                    ShadeTile { x: 356px; y: fl.ty; height: fl.th; label-k: root.e2; on: false; label: @tr("Screen off"); clicked => { Act.act("set.sleep", ""); }
                         Icon { x: (parent.width - 30px) / 2; y: fl.iy; width: 30px; height: 30px; text: "\u{F0D90}"; font-size: 26px; color: Brand.text; }
                     }
                     // the first step: the chevron (there is more); a tap opens the second step
@@ -382,7 +382,7 @@ export component SettingsLayer inherits Rectangle {
                     }
                     // what runs now
                     Rectangle { x: 0; y: root.now-y - 46px; width: parent.width; height: root.now-h;
-                        if root.nt > 0: Text { x: 20px; y: 6px; height: 16px; text: "TIMERS"; font-size: 11px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
+                        if root.nt > 0: Text { x: 20px; y: 6px; height: 16px; text: @tr("TIMERS"); font-size: 11px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
                         for t[i] in root.now-timers: tc := Rectangle {
                             x: 16px; y: 28px + i * 60px; width: 448px; height: 52px; border-radius: 16px; background: Brand.raised;
                             TouchArea { clicked => { Act.act("island.timer", i); } }
@@ -392,14 +392,14 @@ export component SettingsLayer inherits Rectangle {
                             if tc.fr > 0.001: Path { x: 10px - 1.75px; y: 8px - 1.75px; width: 39.5px; height: 39.5px; viewbox-width: 36; viewbox-height: 36;
                                 stroke: t.running ? t.tint : t.tint.with-alpha(0.5); stroke-width: 3.5px;
                                 commands: "M 18 1.75 A 16.25 16.25 0 " + (tc.a > 180deg ? "1" : "0") + " 1 " + (18 + 16.25 * Math.sin(tc.a)) + " " + (18 - 16.25 * Math.cos(tc.a)); }
-                            Text { x: 56px; y: 8px; width: 150px; height: 20px; text: t.label != "" ? t.label : "Timer"; font-size: 15px; font-weight: 600; color: Brand.text;
+                            Text { x: 56px; y: 8px; width: 150px; height: 20px; text: t.label != "" ? t.label : @tr("Timer"); font-size: 15px; font-weight: 600; color: Brand.text;
                                 vertical-alignment: center; overflow: elide; }
                             Text { x: 56px; y: 28px; width: 150px; height: 16px; text: t.running ? "of " + root.clock(t.total) : "Paused"; font-size: 12px; color: Brand.muted;
                                 vertical-alignment: center; overflow: elide; }
                             Text { x: 196px; y: 0; width: 80px; height: 52px; text: root.clock(t.remaining); font-size: 22px; font-weight: 600;
                                 color: t.running && t.remaining < 60 ? Brand.bad : Brand.text; horizontal-alignment: right; vertical-alignment: center; }
                             Rectangle { x: 286px; y: 8px; width: 64px; height: 36px; border-radius: 18px; background: Brand.surface;
-                                Text { width: parent.width; height: parent.height; text: "+1 min"; font-size: 13px; font-weight: 600; color: Brand.text;
+                                Text { width: parent.width; height: parent.height; text: @tr("+1 min"); font-size: 13px; font-weight: 600; color: Brand.text;
                                     horizontal-alignment: center; vertical-alignment: center; }
                                 TouchArea { clicked => { Act.act("timers.add", i); } } }
                             Rectangle { x: 358px; y: 8px; width: 36px; height: 36px; border-radius: 18px; background: Brand.surface;
@@ -410,8 +410,8 @@ export component SettingsLayer inherits Rectangle {
                                 TouchArea { clicked => { Act.act("timers.cancel", i); } } }
                         }
                         property <length> ny: root.nt > 0 ? 28px + root.nt * 60px : 0px;
-                        if root.nn > 0: Text { x: 20px; y: parent.ny + 6px; height: 16px; text: "NOTIFICATIONS"; font-size: 11px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
-                        if root.nn > 0: Text { x: parent.width - 120px; y: parent.ny; width: 100px; height: 28px; text: "Clear all"; font-size: 13px; font-weight: 600; color: Brand.muted;
+                        if root.nn > 0: Text { x: 20px; y: parent.ny + 6px; height: 16px; text: @tr("NOTIFICATIONS"); font-size: 11px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
+                        if root.nn > 0: Text { x: parent.width - 120px; y: parent.ny; width: 100px; height: 28px; text: @tr("Clear all"); font-size: 13px; font-weight: 600; color: Brand.muted;
                             horizontal-alignment: right; vertical-alignment: center;
                             TouchArea { clicked => { Act.act("info.clear", ""); } } }
                         for n[i] in root.now-notes: Rectangle {
@@ -449,7 +449,7 @@ export component SettingsLayer inherits Rectangle {
                 Text { x: 24px; y: 22px; width: parent.width - 48px; text: root.lock-title; font-size: 23px; font-family: "Space Grotesk"; font-weight: 500; color: Brand.text;
                     horizontal-alignment: center; }
                 HoldMorse { x: (parent.width - 160px) / 2; y: 60px * root.sc; done => { Act.act("set.view", "3"); } }
-                Text { x: 24px; y: 222px * root.sc; width: parent.width - 48px; text: "Hold the mark"; font-size: 14px; color: Brand.muted; horizontal-alignment: center; }
+                Text { x: 24px; y: 222px * root.sc; width: parent.width - 48px; text: @tr("Hold the mark"); font-size: 14px; color: Brand.muted; horizontal-alignment: center; }
             }
         }
     }
@@ -512,12 +512,12 @@ export component SettingsLayer inherits Rectangle {
                 Text { x: 24px; y: 88px; width: parent.width - 48px; text: root.confirm-line; font-size: 14px; color: Brand.muted; wrap: word-wrap; horizontal-alignment: center; }
                 Rectangle { x: 24px; y: parent.height - 68px; width: 176px; height: 48px; border-radius: 24px;
                     background: never.pressed ? (Brand.dark ? #2a2c2f : #DEDAD1) : Brand.raised;
-                    Text { text: "Never mind"; font-size: 15px; font-weight: 700; color: Brand.text; }
+                    Text { text: @tr("Never mind"); font-size: 15px; font-weight: 700; color: Brand.text; }
                     never := TouchArea { clicked => { Act.act("set.view", "3"); } } }
                 // brand: button text Ink or Paper, never on a Signal ground
                 Rectangle { x: parent.width - 200px; y: parent.height - 68px; width: 176px; height: 48px; border-radius: 24px;
                     background: restart.pressed ? Brand.text.with-alpha(0.8) : Brand.text;
-                    Text { text: "Restart"; font-size: 15px; font-weight: 700; color: Brand.bg; }
+                    Text { text: @tr("Restart"); font-size: 15px; font-weight: 700; color: Brand.bg; }
                     restart := TouchArea { clicked => { Act.act("set.restart", ""); } } }
             } }
     }
@@ -559,29 +559,29 @@ export component SettingsLayer inherits Rectangle {
     if root.view == 6: Rectangle {
         background: Brand.bg;
         TouchArea { }
-        PageHead { title: "Display"; }
+        PageHead { title: @tr("Display"); }
         Flickable { x: 16px; y: 108px; width: parent.width - 32px; height: parent.height - 112px;
             viewport-height: max(self.height, dcol.preferred-height + 8px);
             dcol := VerticalLayout { width: parent.width; spacing: 12px; alignment: start;
                 PageCard {
-                    PageRow { label: "Theme"; first: true; control-w: 300px;
+                    PageRow { label: @tr("Theme"); first: true; control-w: 300px;
                         ThemeSwitch { x: parent.width - 14px - 300px; y: 10px; width: 300px; selected: root.theme-mode; changed(m) => { Act.act("set.theme.mode", m); } } }
                     // the quick shade's brightness with its Auto box (moving the slider unticks it)
-                    PageRow { label: "Brightness"; control-w: 300px;
+                    PageRow { label: @tr("Brightness"); control-w: 300px;
                         TouchSlider { x: parent.width - 14px - 300px; y: 8px; width: 216px; value: root.brightness;
                             changed(v, final) => { Act.act(final ? "set.brightness.done" : "set.brightness", Math.max(0.01, v)); } }
                         CheckBox { x: parent.width - 14px - 70px; y: 19px; checked: root.auto-bright; toggled => { Act.act("set.auto", ""); } }
-                        Text { x: parent.width - 14px - 42px; y: 0; width: 42px; height: parent.height; text: "Auto"; font-size: 13px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
+                        Text { x: parent.width - 14px - 42px; y: 0; width: 42px; height: parent.height; text: @tr("Auto"); font-size: 13px; font-weight: 600; color: Brand.muted; vertical-alignment: center; }
                         TapArea { x: parent.width - 14px - 76px; y: 8px; width: 80px; height: 44px; tapped => { Act.act("set.auto", ""); } } }
-                    PageRow { label: "Time format"; control-w: 220px;
+                    PageRow { label: @tr("Time format"); control-w: 220px;
                         Segmented { x: parent.width - 14px - 220px; y: 10px; width: 220px; options: ["24-hour", "12-hour"]; selected: Clock.h24 ? 0 : 1;
                             picked(i) => { Act.act("set.timefmt", i); } } }
                 }
                 PageCard {
-                    PageRow { label: "Screensaver after"; first: true; control-w: 180px;
+                    PageRow { label: @tr("Screensaver after"); first: true; control-w: 180px;
                         Dropdown { x: parent.width - 14px - 180px; y: 6px; width: 180px; options: root.saver-options; selected: root.saver-index;
                             picked(i) => { Act.act("set.saver", i); } } }
-                    PageRow { label: "Screensaver"; control-w: 220px;
+                    PageRow { label: @tr("Screensaver"); control-w: 220px;
                         Segmented { x: parent.width - 14px - 220px; y: 10px; width: 220px; options: ["Clock", "Screen off"]; selected: root.saver-style;
                             picked(i) => { Act.act("set.saver.style", i); } } }
                 }
@@ -593,17 +593,17 @@ export component SettingsLayer inherits Rectangle {
     if root.view == 7: Rectangle {
         background: Brand.bg;
         TouchArea { }
-        PageHead { title: "Voice"; }
+        PageHead { title: @tr("Voice"); }
         Flickable { x: 16px; y: 108px; width: parent.width - 32px; height: parent.height - 112px;
             viewport-height: max(self.height, vcol.preferred-height + 8px);
             vcol := VerticalLayout { width: parent.width; spacing: 12px; alignment: start;
                 PageCard {
-                    PageRow { label: "Microphone"; first: true; control-w: 56px;
+                    PageRow { label: @tr("Microphone"); first: true; control-w: 56px;
                         Toggle { x: parent.width - 14px - 56px; y: 14px; on: root.mic-on; toggled => { Act.act("set.mic", ""); } } }
-                    PageRow { label: "Wake word"; control-w: 220px;
+                    PageRow { label: @tr("Wake word"); control-w: 220px;
                         Dropdown { x: parent.width - 14px - 220px; y: 6px; width: 220px; options: root.wake-options; selected: root.wake1;
                             picked(i) => { Act.act("set.wake1", i); } } }
-                    PageRow { label: "Second wake word"; control-w: 220px;
+                    PageRow { label: @tr("Second wake word"); control-w: 220px;
                         Dropdown { x: parent.width - 14px - 220px; y: 6px; width: 220px; options: root.wake-options2; selected: root.wake2;
                             picked(i) => { Act.act("set.wake2", i); } } }
                 }
@@ -615,9 +615,9 @@ export component SettingsLayer inherits Rectangle {
     if root.view == 8: Rectangle {
         background: Brand.bg;
         TouchArea { }
-        PageHead { title: "Sound"; }
+        PageHead { title: @tr("Sound"); }
         PageCard { x: 16px; y: 108px; width: parent.width - 32px; height: 68px;
-            PageRow { label: "Volume"; first: true; control-w: 320px;
+            PageRow { label: @tr("Volume"); first: true; control-w: 320px;
                 VolumeIcon { x: parent.width - 14px - 320px; y: 17px; v: root.volume; }
                 TouchSlider { x: parent.width - 14px - 284px; y: 8px; width: 230px; value: root.volume;
                     changed(v, final) => { if final { Act.act("set.volume", v); } } }
@@ -630,7 +630,7 @@ export component SettingsLayer inherits Rectangle {
     if root.view == 9: Rectangle {
         background: Brand.bg;
         TouchArea { }
-        PageHead { title: "About"; }
+        PageHead { title: @tr("About"); }
         Flickable { x: 16px; y: 108px; width: parent.width - 32px; height: parent.height - 112px;
             viewport-height: max(self.height, acol.preferred-height + 8px);
             acol := VerticalLayout { width: parent.width; spacing: 12px; alignment: start;

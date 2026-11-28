@@ -165,8 +165,8 @@ export component ArcadeScreen inherits Rectangle {
                 }
                 if root.foot: Rectangle {
                     x: root.pad-x + 2px; y: root.height - 10px - 10px; width: root.width - 2 * root.pad-x - 4px; height: 10px;
-                    Text { x: 0; width: parent.width; text: "CREDIT 99"; font-family: Arcade.font; font-size: 8px; color: #ffffff80; vertical-alignment: center; }
-                    Text { x: 0; width: parent.width; text: "© PANELOS"; font-family: Arcade.font; font-size: 8px; color: #ffffff80;
+                    Text { x: 0; width: parent.width; text: @tr("CREDIT 99"); font-family: Arcade.font; font-size: 8px; color: #ffffff80; vertical-alignment: center; }
+                    Text { x: 0; width: parent.width; text: @tr("© PANELOS"); font-family: Arcade.font; font-size: 8px; color: #ffffff80;
                         horizontal-alignment: right; vertical-alignment: center; }
                 }
             }

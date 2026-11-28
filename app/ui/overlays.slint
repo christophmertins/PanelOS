@@ -104,13 +104,13 @@ export component MoreInfo inherits Rectangle {
                     padding-bottom: 12px;
                     // Lights
                     if root.data.has-brightness: BigSlider {
-                        title: "Brightness";
+                        title: @tr("Brightness");
                         value: root.data.brightness;
                         fill: root.data.accent;
                         changed(v) => { root.slider("brightness", v); }
                     }
                     if root.data.has-ct: BigSlider {
-                        title: "White";
+                        title: @tr("White");
                         value: root.data.ct;
                         unit: 1;
                         min-value: root.data.ct-min;
@@ -120,7 +120,7 @@ export component MoreInfo inherits Rectangle {
                         changed(v) => { root.slider("ct", v); }
                     }
                     if root.data.has-color: BigSlider {
-                        title: "Colour";
+                        title: @tr("Colour");
                         value: root.data.hue;
                         unit: 2;
                         show-fill: false;
@@ -129,7 +129,7 @@ export component MoreInfo inherits Rectangle {
                     }
                     // Shutters
                     if root.data.has-position: BigSlider {
-                        title: "Open";
+                        title: @tr("Open");
                         value: root.data.position;
                         changed(v) => { root.slider("position", v); }
                     }
@@ -164,19 +164,19 @@ export component MoreInfo inherits Rectangle {
                         VerticalLayout { alignment: center; RoundButton { icon: "\u{F0415}"; size: 56px; clicked => { root.act("temp_up"); } } }
                     }
                     if root.data.hvac-labels.length > 0: Section {
-                        title: "Mode";
+                        title: @tr("Mode");
                         ChipRow { items: root.data.hvac-labels; selected: root.data.hvac-index; picked(i) => { root.select("hvac", i); } }
                     }
                     if root.data.fan-labels.length > 0: Section {
-                        title: "Fan";
+                        title: @tr("Fan");
                         ChipRow { items: root.data.fan-labels; selected: root.data.fan-index; picked(i) => { root.select("fan", i); } }
                     }
                     if root.data.preset-labels.length > 0: Section {
-                        title: "Preset";
+                        title: @tr("Preset");
                         ChipRow { items: root.data.preset-labels; selected: root.data.preset-index; picked(i) => { root.select("preset", i); } }
                     }
                     if root.data.swing-labels.length > 0: Section {
-                        title: "Swing";
+                        title: @tr("Swing");
                         ChipRow { items: root.data.swing-labels; selected: root.data.swing-index; picked(i) => { root.select("swing", i); } }
                     }
                     // Media
@@ -198,13 +198,13 @@ export component MoreInfo inherits Rectangle {
                         RoundButton { icon: "\u{F04AD}"; size: 56px; clicked => { root.act("next"); } }
                     }
                     if root.data.domain == "media_player": BigSlider {
-                        title: "Volume";
+                        title: @tr("Volume");
                         value: root.data.volume;
                         fill: root.data.accent;
                         changed(v) => { root.slider("volume", v); }
                     }
                     if root.data.source-labels.length > 0: Section {
-                        title: "Source";
+                        title: @tr("Source");
                         ChipRow { items: root.data.source-labels; selected: root.data.source-index; picked(i) => { root.select("source", i); } }
                     }
                 }
@@ -253,7 +253,7 @@ export component SettingsPage inherits Rectangle {
         HorizontalLayout {
             spacing: 12px;
             Text {
-                text: "Settings";
+                text: @tr("Settings");
                 font-size: 24px;
                 font-weight: 700;
                 color: Theme.text;
@@ -268,7 +268,7 @@ export component SettingsPage inherits Rectangle {
                 spacing: 14px;
                 padding-bottom: 16px;
                 Section {
-                    title: "Display mode";
+                    title: @tr("Display mode");
                     ChipRow {
                         items: ["Dashboard", "Assistant"];
                         selected: root.data.display-mode;
@@ -276,7 +276,7 @@ export component SettingsPage inherits Rectangle {
                     }
                 }
                 Section {
-                    title: "Theme";
+                    title: @tr("Theme");
                     ChipRow {
                         items: ["Dark", "Light", "Auto"];
                         selected: root.data.theme-index;
@@ -284,30 +284,30 @@ export component SettingsPage inherits Rectangle {
                     }
                 }
                 Section {
-                    title: "Brightness";
+                    title: @tr("Brightness");
                     SettingRow {
-                        title: "Automatic (light sensor)";
+                        title: @tr("Automatic (light sensor)");
                         Toggle {
                             on: root.data.auto-brightness;
                             toggled => { root.changed("auto_brightness", root.data.auto-brightness ? "false" : "true"); }
                         }
                     }
                     if !root.data.auto-brightness: BigSlider {
-                        title: "Brightness";
+                        title: @tr("Brightness");
                         value: root.data.brightness;
                         changed(v) => { root.changed("brightness", "" + round(v * 100)); }
                     }
                 }
                 Section {
-                    title: "Sound";
+                    title: @tr("Sound");
                     BigSlider {
-                        title: "Volume";
+                        title: @tr("Volume");
                         value: root.data.volume;
                         changed(v) => { root.changed("volume", "" + round(v * 100)); }
                     }
                 }
                 Section {
-                    title: "Screensaver after";
+                    title: @tr("Screensaver after");
                     ChipRow {
                         items: root.screensaver-labels;
                         selected: root.data.screensaver-index;
@@ -319,7 +319,7 @@ export component SettingsPage inherits Rectangle {
                         picked(i) => { root.changed("screensaver_style", i == 0 ? "clock" : "black"); }
                     }
                     SettingRow {
-                        title: "Wake when someone approaches";
+                        title: @tr("Wake when someone approaches");
                         Toggle {
                             on: root.data.proximity;
                             toggled => { root.changed("proximity_wake", root.data.proximity ? "false" : "true"); }
@@ -327,7 +327,7 @@ export component SettingsPage inherits Rectangle {
                     }
                 }
                 Section {
-                    title: "Dashboard";
+                    title: @tr("Dashboard");
                     ChipRow {
                         items: root.data.dashboards;
                         selected: root.data.dashboard-index;
@@ -335,7 +335,7 @@ export component SettingsPage inherits Rectangle {
                     }
                 }
                 Section {
-                    title: "About";
+                    title: @tr("About");
                     Text {
                         text: root.data.about;
                         font-size: 14px;
@@ -345,10 +345,10 @@ export component SettingsPage inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 10px;
-                    TextButton { text: "Restart app"; clicked => { root.changed("restart_app", ""); } }
-                    TextButton { text: "Reboot panel"; clicked => { root.changed("reboot", ""); } }
+                    TextButton { text: @tr("Restart app"); clicked => { root.changed("restart_app", ""); } }
+                    TextButton { text: @tr("Reboot panel"); clicked => { root.changed("reboot", ""); } }
                 }
-                TextButton { text: "Log out of Home Assistant"; danger: true; clicked => { root.changed("logout", ""); } }
+                TextButton { text: @tr("Log out of Home Assistant"); danger: true; clicked => { root.changed("logout", ""); } }
             }
         }
     }
@@ -468,7 +468,7 @@ export component TimerAlarm inherits Rectangle {
         }
         HorizontalLayout {
             alignment: center;
-            TextButton { width: 200px; text: "Stop"; clicked => { root.stop(); } }
+            TextButton { width: 200px; text: @tr("Stop"); clicked => { root.stop(); } }
         }
     }
 }
@@ -747,7 +747,7 @@ component Key inherits Rectangle {
 export component Keyboard inherits Rectangle {
     in property <int> layer: 0;          // 0 lower case, 1 upper case, 2 symbols, 3 more symbols
     in property <int> layout: 0;         // letters: 0 Latin, 1 Cyrillic (globe key switches)
-    in property <string> enter-label: "Connect";
+    in property <string> enter-label: @tr("Connect");
     in property <color> accent: Theme.accent;    // enter key and accent picker: the screen's action colour
     // Long press on a letter: its accented forms, where to show them, which one the finger is on.
     in property <string> held-key;
@@ -1197,7 +1197,7 @@ export component SetupScreen inherits Rectangle {
                 HorizontalLayout {
                     Text {
                         horizontal-stretch: 1;
-                        text: "Connected to";
+                        text: @tr("Connected to");
                         font-size: Theme.font-caption;
                         color: Theme.muted;
                         vertical-alignment: center;
@@ -1245,7 +1245,7 @@ export component SetupScreen inherits Rectangle {
                     background: cn.pressed ? Theme.accent.with-alpha(0.15) : transparent;
                     cn := TouchArea { clicked => { root.wifi-info-open = false; root.change-wifi(); } }
                     Text {
-                        text: "Change network";
+                        text: @tr("Change network");
                         font-size: Theme.font-label;
                         font-weight: Theme.weight-strong;
                         color: Theme.accent;
@@ -1964,7 +1964,7 @@ export component OfflineScreen inherits Rectangle {
                 tt := TouchArea { clicked => { root.try-now(); } }
                 tn := Text {
                     x: 16px;
-                    text: "Try now";
+                    text: @tr("Try now");
                     font-size: Theme.font-label;
                     font-weight: Theme.weight-strong;
                     color: Theme.text;

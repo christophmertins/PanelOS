@@ -208,7 +208,7 @@ export component NixieClock inherits Rectangle {
             if pm.on: Rectangle { x: (pm.lx - 11) * 1px; y: 91.5px; width: 22px; height: 22px; border-radius: 11px; background: #ff6a00; opacity: 0.2 * root.fl(7); }
             if pm.on: Rectangle { x: (pm.lx - 6) * 1px; y: 96.5px; width: 12px; height: 12px; border-radius: 6px; background: #ff8a2a; opacity: 0.5; }
             Rectangle { x: (pm.lx - 3.5) * 1px; y: 99px; width: 7px; height: 7px; border-radius: 3.5px; background: pm.on ? #ffd8a8 : #8a7462; opacity: pm.on ? 1 : 0.38; }
-            Text { x: (pm.lx - 23) * 1px; y: 138px; width: 30px; height: 14px; text: "PM"; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+            Text { x: (pm.lx - 23) * 1px; y: 138px; width: 30px; height: 14px; text: @tr("PM"); font-size: 10px; font-weight: 700; letter-spacing: 1px;
                 color: #e0b884; opacity: 0.8; horizontal-alignment: center; vertical-alignment: center; }
         }
     }
@@ -260,19 +260,19 @@ export component LcdClock inherits Rectangle {
                 for pr in [{ x: 100, y: 84, t: "LIGHT", a: 0 }, { x: 380, y: 84, t: "ALARM", a: 2 }, { x: 100, y: 226, t: "MODE", a: 0 }, { x: 380, y: 226, t: "ADJUST", a: 2 }]: Text {
                     x: (pr.a == 0 ? pr.x : pr.x - 100) * 1px; y: (pr.y - 8.6) * 1px; width: 100px; text: pr.t; font-size: 8px; font-weight: 700; letter-spacing: 1.2px;
                     color: root.print; horizontal-alignment: pr.a == 0 ? TextHorizontalAlignment.left : TextHorizontalAlignment.right; }
-                Text { x: 190px; y: 75.4px; width: 100px; text: "QUARTZ"; font-size: 8px; font-weight: 700; letter-spacing: 2px; color: #FF4A1C; horizontal-alignment: center; }
+                Text { x: 190px; y: 75.4px; width: 100px; text: @tr("QUARTZ"); font-size: 8px; font-weight: 700; letter-spacing: 2px; color: #FF4A1C; horizontal-alignment: center; }
                 Rectangle { x: 103px; y: 91px; width: 274px; height: 124px; border-radius: 13px; background: root.lcd; border-width: 2px; border-color: #2e8f82.mix(#7d8a76, root.gk); }
                 Text { x: 120px; y: 98px; text: root.weekday; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: root.ink; }
                 Text { x: 260px; y: 98px; width: 100px; text: root.date; font-size: 15px; font-weight: 700; color: root.ink; horizontal-alignment: right; }
-                Text { x: 196px; y: 102.3px; text: "AL"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: AlarmNow.next-h >= 0 ? 1 : 0.08; }
-                Text { x: 222px; y: 102.3px; text: "SIG"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: 0.08; }
+                Text { x: 196px; y: 102.3px; text: @tr("AL"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: AlarmNow.next-h >= 0 ? 1 : 0.08; }
+                Text { x: 222px; y: 102.3px; text: @tr("SIG"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: 0.08; }
                 Seg7 { d: root.h >= 10 ? Math.floor(root.h / 10) : -1; x0: 124; y0: 124; w: 40; h: 66; t: 8; ink: root.ink; lag: true; }
                 Seg7 { d: Math.mod(root.h, 10); x0: 172; y0: 124; w: 40; h: 66; t: 8; ink: root.ink; lag: true; }
                 Seg7 { d: Math.floor(root.m / 10); x0: 238; y0: 124; w: 40; h: 66; t: 8; ink: root.ink; lag: true; }
                 Seg7 { d: Math.mod(root.m, 10); x0: 286; y0: 124; w: 40; h: 66; t: 8; ink: root.ink; lag: true; }
                 Seg7 { d: Math.floor(root.s / 10); x0: 334; y0: 162; w: 16; h: 28; t: 4; ink: root.ink; lag: true; }
                 Seg7 { d: Math.mod(root.s, 10); x0: 352; y0: 162; w: 16; h: 28; t: 4; ink: root.ink; lag: true; }
-                if root.ampm != "": Text { x: 336px; y: 134px; text: "PM"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: root.ampm == "PM" ? 1 : 0.08; }
+                if root.ampm != "": Text { x: 336px; y: 134px; text: @tr("PM"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: root.ink; opacity: root.ampm == "PM" ? 1 : 0.08; }
                 Rectangle { x: 228.6px; y: 142.6px; width: 6.8px; height: 6.8px; border-radius: 3.4px; background: root.ink; opacity: root.colon; }
                 Rectangle { x: 225.6px; y: 168.6px; width: 6.8px; height: 6.8px; border-radius: 3.4px; background: root.ink; opacity: root.colon; }
             }
@@ -287,7 +287,7 @@ export component LcdClock inherits Rectangle {
                 Seg7 { d: Math.mod(root.m, 10); x0: 386; y0: 92; w: 28; h: 42; t: 6; ink: root.ink; lag: true; }
                 Seg7 { d: Math.floor(root.s / 10); x0: 420; y0: 114; w: 11; h: 20; t: 3; ink: root.ink; lag: true; }
                 Seg7 { d: Math.mod(root.s, 10); x0: 432; y0: 114; w: 11; h: 20; t: 3; ink: root.ink; lag: true; }
-                if root.ampm != "": Text { x: 421px; y: 96px; text: "PM"; font-size: 7px; font-weight: 700; letter-spacing: 0.5px; color: root.ink; opacity: root.ampm == "PM" ? 1 : 0.08; }
+                if root.ampm != "": Text { x: 421px; y: 96px; text: @tr("PM"); font-size: 7px; font-weight: 700; letter-spacing: 0.5px; color: root.ink; opacity: root.ampm == "PM" ? 1 : 0.08; }
                 Rectangle { x: 342.6px; y: 101.6px; width: 4.8px; height: 4.8px; border-radius: 2.4px; background: root.ink; opacity: root.colon; }
                 Rectangle { x: 340.6px; y: 118.6px; width: 4.8px; height: 4.8px; border-radius: 2.4px; background: root.ink; opacity: root.colon; }
             }

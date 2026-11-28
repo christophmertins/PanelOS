@@ -628,7 +628,7 @@ component NewTimerBody inherits Rectangle {
     // Start
     LookButton {
         x: root.width - self.width; y: root.y-done;
-        look: root.look; sk: root.s; text: "Start"; tube: root.tube;
+        look: root.look; sk: root.s; text: @tr("Start"); tube: root.tube;
         clicked => { root.start(); }
     }
 }
@@ -668,7 +668,7 @@ export component NewTimerMenu inherits Rectangle {
     lt := Text { visible: false; width: root.inner-w - 50px; text: root.label != "" ? (root.arcade ? root.label.to-uppercase() : root.label) : "Label";
         font-family: root.label-family; font-size: root.s.field-size; font-weight: root.s.field-weight; wrap: word-wrap; }
     property <length> label-h: Math.max(44px, lt.preferred-height + 18px);
-    at := Text { visible: false; width: root.width - 32px; text: "NEW TIMER"; font-family: "Press Start 2P"; font-size: 15px; letter-spacing: 1px; wrap: word-wrap; }
+    at := Text { visible: false; width: root.width - 32px; text: @tr("NEW TIMER"); font-family: "Press Start 2P"; font-size: 15px; letter-spacing: 1px; wrap: word-wrap; }
     property <length> body-y: root.arcade ? 28px + at.preferred-height : TimerLooks.body-y(root.look);
     property <length> body-h: 4px + (root.look == 4 ? 84px : 120px) + 12px + root.label-h + 10px + 48px + 4px;
     out property <length> need: root.body-y + root.body-h + TimerLooks.pad-b(root.look);
@@ -676,7 +676,7 @@ export component NewTimerMenu inherits Rectangle {
     callback edit-label();
     if !root.arcade: LookFrame {
         width: root.width; height: root.height;
-        look: root.look; sk: root.s; tube: root.tube; title: "New timer"; flap-letters: ["N", "E", "W", " ", "T", "I", "M", "E", "R"];
+        look: root.look; sk: root.s; tube: root.tube; title: @tr("New timer"); flap-letters: ["N", "E", "W", " ", "T", "I", "M", "E", "R"];
         t-in: root.t-in; t-out: root.t-out; leaving: root.leaving;
         grow-x: root.width / 2; grow-y: 0px;
         NewTimerBody {
@@ -689,7 +689,7 @@ export component NewTimerMenu inherits Rectangle {
     }
     if root.arcade: ArcadeScreen {
         width: root.width; height: root.height;
-        tube: root.tube; title: "NEW TIMER"; t-in: root.t-in; t-out: root.t-out; leaving: root.leaving;
+        tube: root.tube; title: @tr("NEW TIMER"); t-in: root.t-in; t-out: root.t-out; leaving: root.leaving;
         TouchArea { }
         NewTimerBody {
             x: 0; y: 0; width: root.inner-w; height: root.body-h;
@@ -709,9 +709,9 @@ component ColourSeg inherits Rectangle {
     property <string> pad5: "\u{2003}\u{2003}\u{2003}\u{2003}";
     property <string> pad1: "\u{2003}";
     m0 := Text { visible: false; text: "Colourful" + root.pad5; font-size: 15px; font-weight: 500; }
-    w0 := Text { visible: false; text: "Colourful"; font-size: 15px; font-weight: 500; }
+    w0 := Text { visible: false; text: @tr("Colourful"); font-size: 15px; font-weight: 500; }
     m1 := Text { visible: false; text: "One colour" + root.pad1; font-size: 15px; font-weight: 500; }
-    w1 := Text { visible: false; text: "One colour"; font-size: 15px; font-weight: 500; }
+    w1 := Text { visible: false; text: @tr("One colour"); font-size: 15px; font-weight: 500; }
     property <length> seg: (root.width - 4px) / 2;
     height: 40px;
     Segmented {
@@ -758,7 +758,7 @@ component SettingsBody inherits Rectangle {
         content-height: root.body-h;
         interactive: root.body-h > root.view-h;
         // functions
-        RowLabel { y: root.y-fn; width: root.width; sk: root.sk; label: "Functions"; }
+        RowLabel { y: root.y-fn; width: root.width; sk: root.sk; label: @tr("Functions"); }
         if !root.arcade: HorizontalLayout {
             y: root.y-fn + root.lh + 4px; height: 44px; spacing: 18px; alignment: start;
             for f[i] in [{ k: "alarm", t: "Alarm", on: root.alarm-on }, { k: "timer", t: "Timer", on: root.timer-on }, { k: "stopwatch", t: "Stopwatch", on: root.watch-on }]:
@@ -778,13 +778,13 @@ component SettingsBody inherits Rectangle {
                 ArcToggle { text: f.t; on: f.on; tube: root.tube; clicked => { root.function-toggled(f.k); } }
         }
         // colours
-        RowLabel { y: root.y-col; width: root.width; sk: root.sk; label: "Colours"; }
+        RowLabel { y: root.y-col; width: root.width; sk: root.sk; label: @tr("Colours"); }
         if !root.arcade: ColourSeg { y: root.y-col + root.lh + 4px; width: root.width; colourful: root.colourful; sk: root.sk;
             picked(i) => { root.colourful-picked(i == 0); } }
         if root.arcade: ArcadeBlocks { y: root.y-col + root.lh + 4px; width: root.width; tube: root.tube;
             options: ["COLOURFUL", "ONE COLOUR"]; selected: root.colourful ? 0 : 1; picked(i) => { root.colourful-picked(i == 0); } }
         // the timer look (on the arcade it changes after the block's blink)
-        RowLabel { y: root.y-look; width: root.width; sk: root.sk; label: "Timer look"; }
+        RowLabel { y: root.y-look; width: root.width; sk: root.sk; label: @tr("Timer look"); }
         if !root.arcade: Dropdown { y: root.y-look + root.lh + 4px; width: root.width; options: TimerLooks.names; selected: root.look;
             tk-raised: root.sk.raised; tk-line: root.sk.line; tk-text: root.sk.text; tk-muted: root.sk.muted; tk-menu: root.sk.menu;
             tk-pressed: root.sk.pressed; tk-accent: root.sk.accent;
@@ -792,13 +792,13 @@ component SettingsBody inherits Rectangle {
         if root.arcade: ArcadeBlocks { y: root.y-look + root.lh + 4px; width: root.width; tube: root.tube;
             options: ["PLAIN", "KITCHEN", "HOURGLASS", "SYNTHWAVE", "FLIP"]; selected: root.look; settled(i) => { root.look-picked(i); } }
         // the scene (synthwave), applied after the blink
-        if root.arcade: RowLabel { y: root.y-scene; width: root.width; sk: root.sk; label: "Scene"; }
+        if root.arcade: RowLabel { y: root.y-scene; width: root.width; sk: root.sk; label: @tr("Scene"); }
         if root.arcade: ArcadeBlocks { y: root.y-scene + root.lh + 4px; width: root.width; tube: root.tube;
             options: ["SURPRISE ME", "SUNSET", "CITY", "BEACH", "STARS"]; selected: root.scene-choice + 1; settled(i) => { root.scene-picked(i - 1); } }
     }
     LookButton {
         x: root.width - self.width; y: root.view-h + 4px;
-        look: root.look; sk: root.sk; text: "Done"; tube: root.tube;
+        look: root.look; sk: root.sk; text: @tr("Done"); tube: root.tube;
         clicked => { root.done(); }
     }
 }
@@ -825,11 +825,11 @@ export component TimerSettingsMenu inherits Rectangle {
     property <bool> arcade: root.look == 3;
     property <length> pad-x: TimerLooks.pad-x(root.look);
     property <length> inner-w: root.width - 2 * root.pad-x;
-    lab := RowLabel { visible: false; width: root.inner-w; sk: root.sk; label: "Timer look"; }
+    lab := RowLabel { visible: false; width: root.inner-w; sk: root.sk; label: @tr("Timer look"); }
     property <length> lh: root.arcade ? 14px : lab.preferred-height;
     // the rows: on the arcade four block rows (each fits on one line), else three rows of controls
     property <length> body-h: root.arcade ? 4px + 4 * (root.lh + 4px + 44px) + 3 * 12px + 10px : 4px + 3 * (root.lh + 4px) + 44px + 40px + 48px + 2 * 12px + 10px;
-    at := Text { visible: false; width: root.width - 32px; text: "SETTINGS"; font-family: "Press Start 2P"; font-size: 15px; letter-spacing: 1px; wrap: word-wrap; }
+    at := Text { visible: false; width: root.width - 32px; text: @tr("SETTINGS"); font-family: "Press Start 2P"; font-size: 15px; letter-spacing: 1px; wrap: word-wrap; }
     property <length> body-y: root.arcade ? 28px + at.preferred-height : TimerLooks.body-y(root.look);
     out property <length> need: root.body-y + root.body-h + 48px + 4px + TimerLooks.pad-b(root.look);
     property <length> view-h: Math.min(root.body-h, root.height - root.body-y - 48px - 4px - TimerLooks.pad-b(root.look));
@@ -851,7 +851,7 @@ export component TimerSettingsMenu inherits Rectangle {
     }
     if root.arcade: ArcadeScreen {
         width: root.width; height: root.height;
-        tube: root.tube; title: "SETTINGS"; t-in: root.t-in; t-out: root.t-out; leaving: root.leaving;
+        tube: root.tube; title: @tr("SETTINGS"); t-in: root.t-in; t-out: root.t-out; leaving: root.leaving;
         TouchArea { }
         SettingsBody {
             x: 0; y: 0; width: root.inner-w; height: root.view-h + 52px;

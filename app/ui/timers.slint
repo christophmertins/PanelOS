@@ -370,7 +370,7 @@ component TimerControls inherits HorizontalLayout {
     in property <bool> neon;
     in property <int> index;
     alignment: center; spacing: 20px;
-    VerticalLayout { alignment: center; Pill { act: "timers.add"; act-value: root.index; text: "+1 min"; h: 44px; ink: root.neon ? #ffffff : TFg.c; fill: root.neon ? #00000059 : TFg.c.with-alpha(0.12); line: root.neon ? root.tint.with-alpha(0.7) : transparent; } }
+    VerticalLayout { alignment: center; Pill { act: "timers.add"; act-value: root.index; text: @tr("+1 min"); h: 44px; ink: root.neon ? #ffffff : TFg.c; fill: root.neon ? #00000059 : TFg.c.with-alpha(0.12); line: root.neon ? root.tint.with-alpha(0.7) : transparent; } }
     RoundButton { size: root.play; icon-size: root.play * 0.52; fill: root.neon ? #00000059 : root.tint; ink: root.neon ? root.tint.mix(#ffffff, 0.6) : #ffffff; outline: false;
         ring-w: root.neon ? 2px : 0px; ring-c: root.tint;
         icon: root.running ? "\u{F03E4}" : "\u{F040A}"; act: "timers.toggle"; act-value: root.index; }
@@ -652,7 +652,7 @@ component TimerMenu inherits Rectangle {
         return t >= 3600 ? Math.floor(t / 3600) + ":" + root.two(Math.mod(Math.floor(Math.ceil(t) / 60), 60)) + ":" + root.two(Math.mod(Math.ceil(t), 60))
             : Math.floor(Math.ceil(t) / 60) + ":" + root.two(Math.mod(Math.ceil(t), 60));
     }
-    property <string> name: root.t.label != "" ? root.t.label : "Timer";
+    property <string> name: root.t.label != "" ? root.t.label : @tr("Timer");
     property <float> fr: root.t.total > 0 ? root.t.remaining / root.t.total : 0;
     // plain: the brand card with the name, the ring with the time, +1 min · pause / go on · cancel
     if !root.arcade: LookFrame {
@@ -687,7 +687,7 @@ component TimerMenu inherits Rectangle {
                 font-family: "Press Start 2P"; font-size: 7px; color: #ffffffb3; horizontal-alignment: center; vertical-alignment: center; }
             HorizontalLayout {
                 x: 0; y: 124px + 12px; width: parent.width; height: 44px; alignment: center; spacing: 6px;
-                ArcadeBlock { text: "+1 MIN"; fill: 0.28; tube: root.tube; font-size: 9px; clicked => { Act.act("timers.add", root.index); } }
+                ArcadeBlock { text: @tr("+1 MIN"); fill: 0.28; tube: root.tube; font-size: 9px; clicked => { Act.act("timers.add", root.index); } }
                 ArcadeBlock { width: 48px; icon: root.t.running ? "\u{F03E4}" : "\u{F040A}"; fill: 1; tube: root.tint; clicked => { Act.act("timers.toggle", root.index); } }
                 ArcKey { icon: "\u{F0156}"; tube: root.tube; clicked => { Act.act("timers.cancel", root.index); } }
             }
@@ -932,7 +932,7 @@ export component TimersPage inherits Rectangle {
                 grow: root.ent-k(60 * c); }
             if cell.has: RollTime { x: 0; y: 12px + 36px; width: cell.width; height: 44px; t: cell.t.remaining * root.ent-k(60 * c); quiet: !tm.calm;
                 size: cell.t.remaining >= 3600 ? 22px : 28px; weight: 600; color: TFg.c; }
-            if cell.has && !cell.t.running: Text { x: 0; y: 12px + 76px; width: cell.width; height: 14px; text: "Paused"; font-size: 11px; color: TFg.c.with-alpha(0.50); horizontal-alignment: center; vertical-alignment: center; }
+            if cell.has && !cell.t.running: Text { x: 0; y: 12px + 76px; width: cell.width; height: 14px; text: @tr("Paused"); font-size: 11px; color: TFg.c.with-alpha(0.50); horizontal-alignment: center; vertical-alignment: center; }
             if cell.has: Text { x: 12px; y: 136px; width: cell.width - 24px; height: 22px; text: root.name(cell.t.label); font-size: 15px; font-weight: 600; color: cell.t.tint.mix(TFg.c, 0.55);
                 horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
             if !cell.has: Rectangle {
@@ -1228,7 +1228,7 @@ export component TimersPage inherits Rectangle {
                 NeonText { x: 0; y: 122px; width: 206px; height: 18px; text: t.running ? "of " + root.clock(t.total) : "PAUSED"; size: 12px; weight: 600; glow: parent.g; rim: root.deep; core: parent.g.mix(#ffffff, 0.6); }
                 HorizontalLayout {
                     x: 0; y: 206px; width: 206px; height: 52px; alignment: center; spacing: 10px;
-                    VerticalLayout { alignment: center; Pill { act: "timers.add"; act-value: i; text: "+1 min"; h: 40px; ink: #ffffff; fill: #00000059; line: tc.g.with-alpha(0.7); } }
+                    VerticalLayout { alignment: center; Pill { act: "timers.add"; act-value: i; text: @tr("+1 min"); h: 40px; ink: #ffffff; fill: #00000059; line: tc.g.with-alpha(0.7); } }
                     RoundButton { size: 52px; icon-size: 28px; fill: #00000059; ring-w: 2px; ring-c: tc.g; ink: tc.g.mix(#ffffff, 0.6); icon: t.running ? "\u{F03E4}" : "\u{F040A}"; act: "timers.toggle"; act-value: i; }
                     VerticalLayout { alignment: center; RoundButton { size: 40px; icon-size: 20px; fill: #00000059; ring-w: 1.5px; ring-c: tc.g.with-alpha(0.6); icon: "\u{F0156}"; act: "timers.cancel"; act-value: i; } }
                 }
@@ -1248,7 +1248,7 @@ export component TimersPage inherits Rectangle {
                     fr: scell.t.total > 0 ? scell.t.remaining / scell.t.total : 0; grow: root.sw-k(60 * c); visible: !root.sw-off(60 * c); }
                 if scell.has: NeonClock { x: 0; y: 10px + 38px; width: scell.width; height: 42px; t: scell.t.remaining * root.sw-k(60 * c); size-short: 28px; size-long: 22px; weight: 400;
                     glow: scell.g; rim: root.deep; }
-                if scell.has && !scell.t.running: NeonText { x: 0; y: 10px + 76px; width: scell.width; height: 14px; text: "PAUSED"; size: 10px; weight: 600; glow: scell.g; rim: root.deep; core: scell.g.mix(#ffffff, 0.6); }
+                if scell.has && !scell.t.running: NeonText { x: 0; y: 10px + 76px; width: scell.width; height: 14px; text: @tr("PAUSED"); size: 10px; weight: 600; glow: scell.g; rim: root.deep; core: scell.g.mix(#ffffff, 0.6); }
                 if scell.has: NeonText { x: 12px; y: 136px; width: scell.width - 24px; height: 22px; text: root.name(scell.t.label); size: 15px; weight: 600;
                     glow: scell.g; rim: root.deep; core: scell.g.mix(#ffffff, 0.45); }
                 if !scell.has: Rectangle { x: (parent.width - 60px) / 2; y: 40px; width: 60px; height: 60px; border-radius: 30px; border-width: 1.5px; border-color: root.grid.with-alpha(0.7);
@@ -1400,21 +1400,21 @@ export component TimersPage inherits Rectangle {
             property <bool> pm: root.radio-led == 1 || (root.radio-led == 2 && root.radio-hh >= 12);
             if !Clock.h24: Rectangle { x: 217px; y: 156px; width: 7px; height: 7px; border-radius: 3.5px; background: disp.pm ? disp.ink : #3a1410;
                 drop-shadow-blur: disp.pm && root.radio-led == 2 ? 5px : 0px; drop-shadow-color: #ff2d1acc; }
-            if !Clock.h24: Text { x: 210px; y: 166px; width: 21px; text: "PM"; font-size: 8px; font-weight: 700; color: disp.pm ? disp.ink : #3a1410; horizontal-alignment: center; }
+            if !Clock.h24: Text { x: 210px; y: 166px; width: 21px; text: @tr("PM"); font-size: 8px; font-weight: 700; color: disp.pm ? disp.ink : #3a1410; horizontal-alignment: center; }
             // AL1-AL3: one per preset key, lit while that alarm is on
             for k in 3: Text { x: (228 + k * 30) * 1px; y: 236px; text: "AL" + (k + 1); font-size: 10px; font-weight: 700; letter-spacing: 1px;
                 color: root.radio-led == 1 ? root.radio-dim : root.radio-led == 2 && k < root.alarms.length && root.alarms[k].on ? #ff2d1a : #3a1410; }
         }
         // the 12H / 24H slide switch on the body, where the print was (the print moves left of it)
         sw12 := Rectangle { x: 30px + 18px; y: radio.ry + 210px; width: 160px; height: 21px; background: radio.body;
-            Text { x: 4px; height: parent.height; text: "PANELOS"; font-size: 9px; font-weight: 700; letter-spacing: 2px; color: radio.print; vertical-alignment: center; }
+            Text { x: 4px; height: parent.height; text: @tr("PANELOS"); font-size: 9px; font-weight: 700; letter-spacing: 2px; color: radio.print; vertical-alignment: center; }
             property <float> sk: Clock.h24 ? 1 : 0;
             animate sk { duration: 120ms; easing: ease-out; }
-            Text { x: 78px; height: parent.height; text: "12H"; font-size: 9px; font-weight: 700; letter-spacing: 1px; vertical-alignment: center;
+            Text { x: 78px; height: parent.height; text: @tr("12H"); font-size: 9px; font-weight: 700; letter-spacing: 1px; vertical-alignment: center;
                 color: Clock.h24 ? radio.print : radio.print.mix(Theme.dark ? #ffffff : #000000, 0.45); }
             Rectangle { x: 100px; y: 5px; width: 30px; height: 12px; border-radius: 6px; background: Theme.dark ? #0b0b0d : #cfc3a6;
                 Rectangle { x: 2px + 12px * sw12.sk; y: 1px; width: 14px; height: 10px; border-radius: 5px; background: Theme.dark ? #5a5b62 : #f6f1e4; } }
-            Text { x: 134px; height: parent.height; text: "24H"; font-size: 9px; font-weight: 700; letter-spacing: 1px; vertical-alignment: center;
+            Text { x: 134px; height: parent.height; text: @tr("24H"); font-size: 9px; font-weight: 700; letter-spacing: 1px; vertical-alignment: center;
                 color: Clock.h24 ? radio.print.mix(Theme.dark ? #ffffff : #000000, 0.45) : radio.print; }
             TapArea { x: 70px; y: -12px; width: 90px; height: 44px; tapped => { Clock.h24 = !Clock.h24; Act.act("set.h24", Clock.h24 ? "true" : "false"); } }
         }
@@ -1707,7 +1707,7 @@ export component TimersPage inherits Rectangle {
         Text { x: 24px; y: 100px; width: 260px; height: 16px; text: "LAP " + (root.laps.length + 1); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: root.sw-faint; }
         Text { x: 24px; y: 116px; width: 280px; height: 64px; text: root.lapfmt(root.sw-run(root.lap-now, root.sw-l0, 420)); font-family: "Space Grotesk"; font-size: 58px; font-weight: 500;
             letter-spacing: -1px; color: TFg.c; vertical-alignment: center; }
-        Text { x: 296px; y: 100px; width: 160px; height: 16px; text: "TOTAL"; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: root.sw-faint; horizontal-alignment: right; }
+        Text { x: 296px; y: 100px; width: 160px; height: 16px; text: @tr("TOTAL"); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: root.sw-faint; horizontal-alignment: right; }
         Text { x: 296px; y: 116px; width: 160px; height: 30px; text: root.lapfmt(root.sw-run(root.watch, root.sw-w0, 420)); font-family: "Space Grotesk"; font-size: 22px; font-weight: 500; color: TFg.c;
             horizontal-alignment: right; vertical-alignment: center; }
         if root.lap-best >= 0: Rectangle {
@@ -1719,9 +1719,9 @@ export component TimersPage inherits Rectangle {
                 vertical-alignment: center; height: parent.height; }
         }
         // the header and the rows
-        Text { x: 24px; y: 190px; width: 44px; height: 18px; text: "LAP"; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center; }
-        Text { x: 68px; y: 190px; width: 200px; height: 18px; text: "TIME"; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center; }
-        Text { x: 360px; y: 190px; width: 96px; height: 18px; text: "GAP"; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center;
+        Text { x: 24px; y: 190px; width: 44px; height: 18px; text: @tr("LAP"); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center; }
+        Text { x: 68px; y: 190px; width: 200px; height: 18px; text: @tr("TIME"); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center; }
+        Text { x: 360px; y: 190px; width: 96px; height: 18px; text: @tr("GAP"); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: root.sw-faint; vertical-alignment: center;
             horizontal-alignment: right; }
         property <float> push: root.lap-t < 220 ? 1 - Math.pow(1 - root.lap-t / 220, 3) : 1;
         // (#87) every lap: five rows show, the older ones scroll into view
@@ -1780,11 +1780,11 @@ export component TimersPage inherits Rectangle {
             background: @linear-gradient(180deg, #7fe7d6.mix(#b6c2ac, root.lcd-k) 0%, #45c2b0.mix(#9cab95, root.lcd-k) 100%);
             border-width: 2px; border-color: #2e8f82.mix(#7d8a76, root.lcd-k);
             TouchArea { clicked => { root.lcd-glow = true; } } }
-        Text { x: 98px; y: 153px; text: "CHR"; font-size: 12px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; opacity: lcdw.st == 0 ? 0.08 : 1; }
-        Text { x: 140px; y: 154px; text: "LAP"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink;
+        Text { x: 98px; y: 153px; text: @tr("CHR"); font-size: 12px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; opacity: lcdw.st == 0 ? 0.08 : 1; }
+        Text { x: 140px; y: 154px; text: @tr("LAP"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink;
             opacity: lcdw.st == 1 || (lcdw.st == 2 && root.laps.length > 0) ? 1 : 0.08; }
-        Text { x: 172px; y: 154px; text: "SPLIT"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; opacity: lcdw.st == 1 ? 1 : 0.08; }
-        Text { x: 282px; y: 154px; width: 100px; text: "▶ RUN"; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; horizontal-alignment: right;
+        Text { x: 172px; y: 154px; text: @tr("SPLIT"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; opacity: lcdw.st == 1 ? 1 : 0.08; }
+        Text { x: 282px; y: 154px; width: 100px; text: @tr("▶ RUN"); font-size: 10px; font-weight: 700; letter-spacing: 1px; color: lcdw.ink; horizontal-alignment: right;
             opacity: lcdw.st == 1 ? 1 : lcdw.st == 2 && root.watch-running && Math.mod(Math.floor(animation-tick() / 500ms), 2) == 0 ? 1 : 0.08; }
         property <int> mins: Math.mod(Math.floor(root.watch / 60), 100);
         property <int> secs: Math.mod(Math.floor(root.watch), 60);
@@ -1932,7 +1932,7 @@ export component TimersPage inherits Rectangle {
             Rectangle { width: 96px;
                 if root.watch-running: RoundButton { x: (parent.width - 48px) / 2; y: (parent.height - 48px) / 2; size: 48px; icon-size: 24px; outline: true;
                     icon: "\u{F023D}"; act: "watch.lap"; }
-                if !root.watch-running && root.watch > 0: Pill { x: (parent.width - self.width) / 2; y: (parent.height - 48px) / 2; text: "Reset"; h: 48px; act: "watch.reset"; } }
+                if !root.watch-running && root.watch > 0: Pill { x: (parent.width - self.width) / 2; y: (parent.height - 48px) / 2; text: @tr("Reset"); h: 48px; act: "watch.reset"; } }
             RoundButton { size: 72px; icon-size: 38px; fill: root.watch-tint; ink: #ffffff; icon: root.watch-running ? "\u{F03E4}" : "\u{F040A}"; act: "watch.toggle"; }
             Rectangle { width: 96px; }
         }
@@ -1953,9 +1953,9 @@ export component TimersPage inherits Rectangle {
     if !root.ringing && root.funcs > 1: HorizontalLayout {
         x: 0; y: 52px; width: root.width; height: 36px; alignment: center; spacing: 8px;
         for f[i] in [
-            { k: 0, on: root.alarm-on, icon: "\u{F0020}", text: "Alarm", badge: 0 },
-            { k: 1, on: root.timer-on, icon: "\u{F13AB}", text: "Timer", badge: root.n },
-            { k: 2, on: root.watch-on, icon: "\u{F0150}", text: "Stopwatch", badge: 0 },
+            { k: 0, on: root.alarm-on, icon: "\u{F0020}", text: @tr("Alarm"), badge: 0 },
+            { k: 1, on: root.timer-on, icon: "\u{F13AB}", text: @tr("Timer"), badge: root.n },
+            { k: 2, on: root.watch-on, icon: "\u{F0150}", text: @tr("Stopwatch"), badge: 0 },
         ]: Rectangle {
             visible: f.on;
             width: f.on ? tt.preferred-width + 54px + (f.badge > 0 ? 24px : 0px) : 0px; height: 36px; border-radius: 18px;
@@ -1999,7 +1999,7 @@ export component TimersPage inherits Rectangle {
         Text { x: 0; y: 250px; width: root.width; height: 26px; text: root.ring-alarm ? "Good morning" : "Time's up  ·  +" + root.clock(root.ring-over); font-size: 18px; color: #ffffffcc;
             horizontal-alignment: center; vertical-alignment: center; }
         Rectangle { x: (root.width - 220px) / 2; y: 312px; width: 220px; height: 64px; border-radius: 32px; background: #ffffff;
-            Text { width: parent.width; height: parent.height; text: "Stop"; font-size: 22px; font-weight: 700; color: root.ring-tint.mix(#000000, 0.6); horizontal-alignment: center; vertical-alignment: center; } }
+            Text { width: parent.width; height: parent.height; text: @tr("Stop"); font-size: 22px; font-weight: 700; color: root.ring-tint.mix(#000000, 0.6); horizontal-alignment: center; vertical-alignment: center; } }
         Rectangle { x: (root.width - 140px) / 2; y: 392px; width: 140px; height: 44px; border-radius: 22px; background: #ffffff2e;
             Text { width: parent.width; height: parent.height; text: root.ring-alarm ? "Snooze 9 min" : "+1 min"; font-size: 16px; font-weight: 600; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } }
     }
@@ -2114,7 +2114,7 @@ export component TimersPage inherits Rectangle {
         property <length> shake: kbv.shaking ? 4px * Math.sin(1080deg * clamp((animation-tick() - kbv.s0) / 300ms, 0, 1)) : 0px;
         Text { x: 20px; y: 52px; height: 34px; text: root.edit-timer ? "Timer label" : "Alarm label"; font-size: 20px; font-weight: 600; color: TFg.c; vertical-alignment: center; }
         Rectangle { x: parent.width - 16px - 88px; y: 52px; width: 88px; height: 34px; border-radius: 17px; background: TFg.c;
-            Text { width: parent.width; height: parent.height; text: "Done"; font-size: 15px; font-weight: 600; color: Theme.dark ? #101114 : #F5F3EE; horizontal-alignment: center; vertical-alignment: center; }
+            Text { width: parent.width; height: parent.height; text: @tr("Done"); font-size: 15px; font-weight: 600; color: Theme.dark ? #101114 : #F5F3EE; horizontal-alignment: center; vertical-alignment: center; }
             TouchArea { clicked => { Act.act("alarm.key", "enter"); } } }
         Rectangle {
             x: 16px + kbv.shake; y: 100px; width: parent.width - 32px; height: 52px; border-radius: 14px; background: TFg.c.with-alpha(0.07); border-width: 1.5px; border-color: root.edit-tint;
@@ -2133,7 +2133,7 @@ export component TimersPage inherits Rectangle {
             font-size: 13px; color: TFg.c.with-alpha(0.50); vertical-alignment: center; overflow: elide; }
         Text { x: parent.width - 20px - 72px; y: 162px; width: 72px; height: 20px; text: kbv.count + " / " + kbv.limit; font-size: 13px;
             font-weight: kbv.full ? 700 : 400; color: kbv.full ? root.edit-tint : TFg.c.with-alpha(0.50); horizontal-alignment: right; vertical-alignment: center; }
-        Keyboard { x: Theme.pad; y: Theme.keyboard-top; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: "Done"; accent: root.edit-tint;
+        Keyboard { x: Theme.pad; y: Theme.keyboard-top; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: @tr("Done"); accent: root.edit-tint;
             key(k) => {
                 if kbv.full && k != "enter" && k != "back" && k != "clear" && k != "shift" && k != "symbols" && k != "layout" {
                     kbv.s0 = animation-tick();

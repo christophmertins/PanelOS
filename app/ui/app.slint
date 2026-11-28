@@ -528,7 +528,7 @@ export component AppWindow inherits Window {
     in property <int> home-selected: -1;
     in property <bool> home-lock;
     in property <float> home-lock-p;
-    in property <string> home-lock-title: "Redecorating again?";
+    in property <string> home-lock-title: @tr("Redecorating again?");
     in property <string> home-lock-sub: "Hold the lock to start editing.";
     in property <int> home-settings: -1;
     in property <bool> home-info;
@@ -1486,7 +1486,7 @@ export component AppWindow inherits Window {
             source: root.web-frame;
         }
         if !root.web-ready: Text {
-            text: "Loading the dashboard…";
+            text: @tr("Loading the dashboard…");
             font-size: 16px;
             color: Theme.muted;
             horizontal-alignment: center;
@@ -1980,7 +1980,7 @@ export component AppWindow inherits Window {
             moved => { root.touch-test-event(1, self.mouse-x / 1px, self.mouse-y / 1px); }
         }
         // the way out: nothing is changed (away from every point, above the TouchArea so its taps never count)
-        if root.touch-test-step < 9: TextButton { x: 180px; y: 352px; width: 120px; text: "Cancel"; clicked => { Act.act("touch.cancel", ""); } }
+        if root.touch-test-step < 9: TextButton { x: 180px; y: 352px; width: 120px; text: @tr("Cancel"); clicked => { Act.act("touch.cancel", ""); } }
     }
 
     // Hand-over from the boot splash

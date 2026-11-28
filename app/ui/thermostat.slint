@@ -402,18 +402,18 @@ component ThermoRemote inherits ThermoBase {
         Rectangle { x: 379px; y: 32px; width: 3px; height: 3px; background: root.seg; }
         Seg7 { x: 386px; y: 14px; width: 16px; height: 27px; v: Math.floor(root.clock-m / 10); ink: root.seg; ghost: root.ghost; }
         Seg7 { x: 404px; y: 14px; width: 16px; height: 27px; v: Math.mod(root.clock-m, 10); ink: root.seg; ghost: root.ghost; }
-        Text { x: 422px; y: 13px; width: 14px; height: 12px; text: "AM"; font-size: 8px; font-weight: 800; horizontal-alignment: center;
+        Text { x: 422px; y: 13px; width: 14px; height: 12px; text: @tr("AM"); font-size: 8px; font-weight: 800; horizontal-alignment: center;
             color: !Clock.h24 && root.clock-h < 12 ? root.seg : root.ghost; }
-        Text { x: 422px; y: 29px; width: 14px; height: 12px; text: "PM"; font-size: 8px; font-weight: 800; horizontal-alignment: center;
+        Text { x: 422px; y: 29px; width: 14px; height: 12px; text: @tr("PM"); font-size: 8px; font-weight: 800; horizontal-alignment: center;
             color: !Clock.h24 && root.clock-h >= 12 ? root.seg : root.ghost; }
-        Text { x: 352px; y: 43px; height: 13px; text: "12H"; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: Clock.h24 ? root.ghost : root.seg; }
-        Text { x: 388px; y: 43px; height: 13px; text: "24H"; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: Clock.h24 ? root.seg : root.ghost; }
+        Text { x: 352px; y: 43px; height: 13px; text: @tr("12H"); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: Clock.h24 ? root.ghost : root.seg; }
+        Text { x: 388px; y: 43px; height: 13px; text: @tr("24H"); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: Clock.h24 ? root.seg : root.ghost; }
         TapArea { x: 336px; y: 4px; width: 100px; height: 54px; tapped => { Act.act("set.h24", Clock.h24 ? "false" : "true"); } }
 
         // fan speed (bars) and swing, left (display only)
         if root.d.fan != "": Rectangle {
             x: 16px; y: 64px; width: 110px; height: 70px;
-            Text { x: 0; y: 0; height: 13px; text: "FAN"; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
+            Text { x: 0; y: 0; height: 13px; text: @tr("FAN"); font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
             for b in 5: Rectangle {
                 x: b * 15px; y: (48 - 10 - b * 6) * 1px; width: 11px; height: (10 + b * 6) * 1px;
                 background: root.d.fan-level > b ? root.seg : root.ghost;
@@ -426,12 +426,12 @@ component ThermoRemote inherits ThermoBase {
             Icon { x: -2px; y: 0; width: 26px; height: 26px; text: "\u{F1C91}"; font-size: 23px; color: root.d.swing-i > 0 ? root.seg : root.ghost; }
             Text { x: 28px; y: 0; width: 80px; height: 26px; text: root.d.swing-caps[root.d.swing-i]; font-size: 12px; font-weight: 800; letter-spacing: 1px;
                 color: root.seg; vertical-alignment: center; overflow: elide; }
-            Text { x: 0; y: 27px; height: 13px; text: "SWING"; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
+            Text { x: 0; y: 27px; height: 13px; text: @tr("SWING"); font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
         }
 
         // the big digits: fixed cells, as on an LCD made for both units: a half digit "1" (100 and up), two digits, a point and
         // a small digit (half steps), °C over °F (the unit in use lit); -- when the mode has no target, all faint when off
-        Text { x: 150px; y: 56px; height: 13px; text: "SET"; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.show-t ? root.seg : root.ghost; }
+        Text { x: 150px; y: 56px; height: 13px; text: @tr("SET"); font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.show-t ? root.seg : root.ghost; }
         Seg7 { x: 80px; y: 72px; width: 64px; height: 107px; mask: 6; v: root.show-t && root.t10 >= 1000 ? 1 : 11; ink: root.seg; ghost: root.ghost; }
         Seg7 { x: 150px; y: 72px; width: 64px; height: 107px; ink: root.seg; ghost: root.ghost;
             v: root.show-t ? (root.t10 >= 100 ? Math.mod(Math.floor(root.t10 / 100), 10) : 11) : root.active ? 10 : 11; }
@@ -439,8 +439,8 @@ component ThermoRemote inherits ThermoBase {
             v: root.show-t ? Math.mod(Math.floor(root.t10 / 10), 10) : root.active ? 10 : 11; }
         Rectangle { x: 286px; y: 168px; width: 7px; height: 7px; background: root.show-t && root.half ? root.seg : root.ghost; }
         Seg7 { x: 296px; y: 133px; width: 27px; height: 45px; v: root.show-t && root.half ? Math.mod(root.t10, 10) : 11; ink: root.seg; ghost: root.ghost; }
-        Text { x: 292px; y: 66px; height: 22px; text: "°C"; font-size: 18px; font-weight: 800; color: root.show-t && !root.fahrenheit ? root.seg : root.ghost; }
-        Text { x: 292px; y: 90px; height: 22px; text: "°F"; font-size: 18px; font-weight: 800; color: root.show-t && root.fahrenheit ? root.seg : root.ghost; }
+        Text { x: 292px; y: 66px; height: 22px; text: @tr("°C"); font-size: 18px; font-weight: 800; color: root.show-t && !root.fahrenheit ? root.seg : root.ghost; }
+        Text { x: 292px; y: 90px; height: 22px; text: @tr("°F"); font-size: 18px; font-weight: 800; color: root.show-t && root.fahrenheit ? root.seg : root.ghost; }
         // the transmit mark: when the presses stop (the app sends after about 1 s) it flashes once
         Text { x: 300px; y: 14px; height: 27px; text: ")))"; font-size: 15px; font-weight: 800; letter-spacing: -1px; vertical-alignment: center;
             color: root.tx-k > 0 ? root.ghost.mix(root.seg, 1 - root.tx-k) : root.ghost; }
@@ -453,14 +453,14 @@ component ThermoRemote inherits ThermoBase {
         TapArea { x: 340px; y: 124px; width: 80px; height: 62px; enabled: root.show-t; tapped => { Act.act("thermo.minus", ""); } }
 
         // bottom: the room, its humidity, the presets (display only)
-        Text { x: 16px; y: 198px; height: 13px; text: "ROOM"; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
+        Text { x: 16px; y: 198px; height: 13px; text: @tr("ROOM"); font-size: 11px; font-weight: 800; letter-spacing: 1px; color: root.seg; }
         Seg7 { x: 5px; y: 216px; width: 23px; height: 38px; mask: 6; v: root.c10 >= 1000 ? 1 : 11; ink: root.seg; ghost: root.ghost; }
         Seg7 { x: 30px; y: 216px; width: 23px; height: 38px; v: root.c10 >= 100 ? Math.mod(Math.floor(root.c10 / 100), 10) : 11; ink: root.seg; ghost: root.ghost; }
         Seg7 { x: 55px; y: 216px; width: 23px; height: 38px; v: Math.mod(Math.floor(root.c10 / 10), 10); ink: root.seg; ghost: root.ghost; }
         Rectangle { x: 78px; y: 249px; width: 4px; height: 4px; background: root.seg; }
         Seg7 { x: 84px; y: 216px; width: 23px; height: 38px; v: Math.mod(root.c10, 10); ink: root.seg; ghost: root.ghost; }
-        Text { x: 110px; y: 214px; height: 16px; text: "°C"; font-size: 13px; font-weight: 800; color: root.fahrenheit ? root.ghost : root.seg; }
-        Text { x: 110px; y: 232px; height: 16px; text: "°F"; font-size: 13px; font-weight: 800; color: root.fahrenheit ? root.seg : root.ghost; }
+        Text { x: 110px; y: 214px; height: 16px; text: @tr("°C"); font-size: 13px; font-weight: 800; color: root.fahrenheit ? root.ghost : root.seg; }
+        Text { x: 110px; y: 232px; height: 16px; text: @tr("°F"); font-size: 13px; font-weight: 800; color: root.fahrenheit ? root.seg : root.ghost; }
         if root.d.humidity >= 0: Icon { x: 146px; y: 222px; width: 22px; height: 28px; text: "\u{F058C}"; font-size: 20px; color: root.seg; }
         if root.d.humidity >= 0: Seg7 { x: 170px; y: 216px; width: 23px; height: 38px; v: Math.round(root.d.humidity) >= 10 ? Math.mod(Math.floor(Math.round(root.d.humidity) / 10), 10) : 11; ink: root.seg; ghost: root.ghost; }
         if root.d.humidity >= 0: Seg7 { x: 195px; y: 216px; width: 23px; height: 38px; v: Math.mod(Math.round(root.d.humidity), 10); ink: root.seg; ghost: root.ghost; }
@@ -488,9 +488,9 @@ component ThermoRemote inherits ThermoBase {
     HorizontalLayout {
         x: 0; y: 352px; width: root.width; height: 64px; alignment: center; spacing: 10px;
         PowerKey { dk: root.dk; pressed-by-app: root.key-down == 0; }
-        if root.mode-key: RubberKey { text: "MODE"; dk: root.dk; pressed-by-app: root.key-down == 1; key: 1; }
-        if root.d.fan != "": RubberKey { text: "FAN"; dk: root.dk; pressed-by-app: root.key-down == 2; key: 2; }
-        if root.d.swing != "": RubberKey { text: "SWING"; dk: root.dk; pressed-by-app: root.key-down == 3; key: 3; }
+        if root.mode-key: RubberKey { text: @tr("MODE"); dk: root.dk; pressed-by-app: root.key-down == 1; key: 1; }
+        if root.d.fan != "": RubberKey { text: @tr("FAN"); dk: root.dk; pressed-by-app: root.key-down == 2; key: 2; }
+        if root.d.swing != "": RubberKey { text: @tr("SWING"); dk: root.dk; pressed-by-app: root.key-down == 3; key: 3; }
         if root.d.has-preset: RubberKey { text: root.d.preset-caps.length == 2 ? root.d.preset-caps[1] : "PRESET"; dk: root.dk; pressed-by-app: root.key-down == 4; key: 4; }
     }
 }
@@ -666,18 +666,18 @@ component ThermoWall inherits ThermoBase {
     // swing and preset under the dial
     Slide {
         x: 6px; y: (root.cy - 36 - (root.d.modes.length - 1) * 19) * 1px; width: 78px; height: 300px;
-        vertical: true; labels-left: true; title: "MODE"; codes: root.d.modes; act: "thermo.mode";
+        vertical: true; labels-left: true; title: @tr("MODE"); codes: root.d.modes; act: "thermo.mode";
         cur: root.d.mode; print: root.print; slot: root.slot; lever: root.lever; hot: root.hot;
     }
     if root.d.fans.length > 0: Slide {
         x: 400px; y: (root.cy - 36 - (root.d.fan-caps.length - 1) * 16) * 1px; width: 72px; height: 300px;
-        vertical: true; labels-left: false; title: "FAN"; stops: root.d.fan-caps; cur: root.d.fan-i; step: 32px; act: "thermo.fan";
+        vertical: true; labels-left: false; title: @tr("FAN"); stops: root.d.fan-caps; cur: root.d.fan-i; step: 32px; act: "thermo.fan";
         print: root.print; slot: root.slot; lever: root.lever; hot: root.hot;
     }
     if root.d.fans.length == 0 && root.d.humidity >= 0: Rectangle {
         // a humidity tube: 0 … 100 % from the bottom up
         x: 404px; y: (root.cy - 104) * 1px; width: 66px; height: 220px;
-        Text { x: 0; y: 0; width: parent.width; height: 14px; text: "HUMIDITY"; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: root.print.with-alpha(0.75); }
+        Text { x: 0; y: 0; width: parent.width; height: 14px; text: @tr("HUMIDITY"); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: root.print.with-alpha(0.75); }
         Rectangle { x: 4px; y: 24px; width: 14px; height: 180px; border-radius: 7px; background: root.slot; }
         Rectangle { x: 7px; y: (24 + 3 + 174 * (1 - root.d.humidity / 100)) * 1px; width: 8px; height: (174 * root.d.humidity / 100) * 1px; border-radius: 4px; background: #4fa3e0; }
         for v[i] in [100, 75, 50, 25, 0]: Text { x: 24px; y: (24 + 3 + 174 * i / 4 - 7) * 1px; width: 40px; height: 14px; text: v + " %";
@@ -685,9 +685,9 @@ component ThermoWall inherits ThermoBase {
     }
     HorizontalLayout {
         x: 0; y: 372px; width: root.width; height: 60px; alignment: center; spacing: 28px;
-        if root.d.swings.length > 0: Slide { width: (root.d.swing-caps.length - 1) * 46px + 56px; vertical: false; title: "SWING"; stops: root.d.swing-caps; act: "thermo.swing";
+        if root.d.swings.length > 0: Slide { width: (root.d.swing-caps.length - 1) * 46px + 56px; vertical: false; title: @tr("SWING"); stops: root.d.swing-caps; act: "thermo.swing";
             cur: root.d.swing-i; step: 46px; print: root.print; slot: root.slot; lever: root.lever; hot: root.hot; }
-        if root.d.presets.length > 0: Slide { width: (root.d.preset-caps.length - 1) * 46px + 56px; vertical: false; title: "PRESET"; stops: root.d.preset-caps; act: "thermo.preset";
+        if root.d.presets.length > 0: Slide { width: (root.d.preset-caps.length - 1) * 46px + 56px; vertical: false; title: @tr("PRESET"); stops: root.d.preset-caps; act: "thermo.preset";
             cur: root.d.preset-i; step: 46px; print: root.print; slot: root.slot; lever: root.lever; hot: root.hot; }
     }
 }

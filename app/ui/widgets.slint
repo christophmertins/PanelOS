@@ -218,7 +218,7 @@ export component Crawl inherits Rectangle {
     // the gap between the copies is the app's own separator ("   •   "), so the seam looks like every other joint
     sep-probe := Text { visible: false; text: "a   \u{2022}   a"; font-size: root.font-size; font-weight: root.font-weight;
         font-family: root.font-family; letter-spacing: root.letter-spacing; }
-    pair-probe := Text { visible: false; text: "aa"; font-size: root.font-size; font-weight: root.font-weight;
+    pair-probe := Text { visible: false; text: @tr("aa"); font-size: root.font-size; font-weight: root.font-weight;
         font-family: root.font-family; letter-spacing: root.letter-spacing; }
     property <length> gap: sep-probe.preferred-width - pair-probe.preferred-width;
     property <string> lead;                // the copy in front

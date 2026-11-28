@@ -143,7 +143,7 @@ component TodoSettingsBody inherits VerticalLayout {
 
     RevealRow {
         height: root.pad-y * 2 + root.lh + 6px + 48px; printed: root.printed; t: root.t-in - 60 - 50;
-        lm := Text { visible: false; text: "Look"; font-family: root.label-font; font-size: root.label-size; font-weight: root.label-weight; }
+        lm := Text { visible: false; text: @tr("Look"); font-family: root.label-font; font-size: root.label-size; font-weight: root.label-weight; }
         if root.tapes: Image { x: root.pad-x - 4px; y: root.pad-y; width: root.label-tapes[0].width * 1px; height: root.label-tapes[0].height * 1px; source: root.label-tapes[0]; }
         if !root.tapes: Text { x: root.pad-x; y: root.pad-y; width: parent.width - 2 * root.pad-x; height: root.lh; text: root.cap("Look");
             font-family: root.label-font; font-size: root.label-size; font-weight: root.label-weight; color: root.label-color; letter-spacing: root.label-spacing;
@@ -179,7 +179,7 @@ component TodoSettingsBody inherits VerticalLayout {
         dt := Text { visible: false; text: root.ctl-caps ? "DONE" : "Done"; font-family: root.ctl-font; font-size: root.ctl-size + 1px; font-weight: Math.max(600, root.ctl-weight); }
         if !root.tape-done: TextButton {
             x: parent.width - root.pad-x - self.width; y: 6px; width: Math.max(96px, dt.preferred-width + 44px);
-            text: "Done"; primary: true;
+            text: @tr("Done"); primary: true;
             tk-text: root.tk-text; tk-on-text: root.tk-on-text; tk-pressed: root.tk-pressed; tk-raised: root.tk-raised; tk-radius: root.done-radius;
             tk-font: root.ctl-font; tk-font-size: root.ctl-size + 1px; tk-font-weight: Math.max(600, root.ctl-weight); tk-caps: root.ctl-caps;
             clicked => { Act.act("todo.settings-close", ""); }
@@ -219,7 +219,7 @@ export component TodoBrandPicker inherits BrandMotion {
     drop-shadow-offset-y: 12px;
     drop-shadow-color: #00000073;
     TouchArea { }
-    Text { x: 16px; y: 6px; height: root.head-h; text: "Lists"; font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
+    Text { x: 16px; y: 6px; height: root.head-h; text: @tr("Lists"); font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; }
     Flickable {
         x: 6px; y: 6px + root.head-h; width: root.width - 12px; height: root.height - 12px - root.head-h;
         interactive: rows.preferred-height > self.height;
@@ -257,7 +257,7 @@ export component TodoBrandSettings inherits BrandMotion {
     drop-shadow-offset-y: 12px;
     drop-shadow-color: #00000073;
     TouchArea { }
-    Text { x: 16px; y: 6px + 10px; height: 26px; text: "To-do"; font-family: Theme.heading-family; font-size: 20px; font-weight: 500; color: Theme.text;
+    Text { x: 16px; y: 6px + 10px; height: 26px; text: @tr("To-do"); font-family: Theme.heading-family; font-size: 20px; font-weight: 500; color: Theme.text;
         vertical-alignment: center; }
     body := TodoSettingsBody { x: 6px; y: 6px + 40px; width: root.width - 12px; look: root.look; look-names: root.look-names; }
 }
@@ -328,7 +328,7 @@ export component TodoReceiptPicker inherits ReceiptSlip {
     property <length> fixed: 12px + head.preferred-height + 10px + 10px + foot.preferred-height + 14px;
     paper-h: Math.min(root.max-h, root.fixed + rows.preferred-height);
     property <length> iw: root.paper-w - 32px;
-    head := ReceiptHead { x: 16px; y: 12px; width: root.iw; title: "LISTS"; stamp: root.stamp; }
+    head := ReceiptHead { x: 16px; y: 12px; width: root.iw; title: @tr("LISTS"); stamp: root.stamp; }
     ReceiptRule { x: 16px; y: 12px + head.preferred-height; width: root.iw; }
     Flickable {
         x: 16px; y: 12px + head.preferred-height + 10px; width: root.iw; height: root.paper-h - root.fixed;
@@ -368,7 +368,7 @@ export component TodoReceiptSettings inherits ReceiptSlip {
     top-edge: ReceiptEdges.top-448;
     bottom-edge: ReceiptEdges.bottom-448;
     paper-h: 12px + head.preferred-height + 10px + body.preferred-height + 14px;
-    head := ReceiptHead { x: 16px; y: 12px; width: root.paper-w - 32px; title: "SETTINGS"; stamp: root.stamp; }
+    head := ReceiptHead { x: 16px; y: 12px; width: root.paper-w - 32px; title: @tr("SETTINGS"); stamp: root.stamp; }
     ReceiptRule { x: 16px; y: 12px + head.preferred-height; width: root.paper-w - 32px; }
     body := TodoSettingsBody {
         x: 14px; y: 12px + head.preferred-height + 10px; width: root.paper-w - 28px; pad-x: 2px;
@@ -481,7 +481,7 @@ export component TodoTermSettings inherits TermWindow {
         Rectangle { height: Math.max(44px, lv.text-h + 22px);
             background: lta.pressed ? #3dff741f : transparent;
             lta := TapArea { tapped => { root.step(1); } }
-            Phosphor { x: 4px; y: 11px; width: 60px; height: 22px; text: "look"; wrap: no-wrap; }
+            Phosphor { x: 4px; y: 11px; width: 60px; height: 22px; text: @tr("look"); wrap: no-wrap; }
             Rectangle { x: parent.width - 44px - 200px - 44px; width: 44px; height: 44px;
                 Phosphor { y: 11px; height: 22px; text: "<"; font-weight: 700; horizontal-alignment: center; wrap: no-wrap; }
                 TapArea { tapped => { root.step(-1); } } }
@@ -495,7 +495,7 @@ export component TodoTermSettings inherits TermWindow {
         Rectangle { height: 44px;
             background: tta.pressed ? #3dff741f : transparent;
             tta := TapArea { tapped => { Act.act("set.h24", Clock.h24 ? "false" : "true"); } }
-            Phosphor { x: 4px; y: 11px; width: 60px; height: 22px; text: "time"; wrap: no-wrap; }
+            Phosphor { x: 4px; y: 11px; width: 60px; height: 22px; text: @tr("time"); wrap: no-wrap; }
             Rectangle { x: parent.width - 44px - 200px - 44px; width: 44px; height: 44px;
                 Phosphor { y: 11px; height: 22px; text: "<"; font-weight: 700; horizontal-alignment: center; wrap: no-wrap; }
                 TapArea { tapped => { Act.act("set.h24", Clock.h24 ? "false" : "true"); } } }
@@ -510,7 +510,7 @@ export component TodoTermSettings inherits TermWindow {
             background: eta.pressed ? #3dff741f : transparent;
             eta := TouchArea { clicked => { Act.act("todo.settings-close", ""); } }
             Rectangle { x: 4px; y: 10px; width: ex.text-w + 12px; height: 24px; border-width: 1px; border-color: #3dff7499;
-                ex := Phosphor { x: 6px; y: 1px; width: self.text-w + 2px; height: 22px; text: "[ save & exit ]"; wrap: no-wrap; } }
+                ex := Phosphor { x: 6px; y: 1px; width: self.text-w + 2px; height: 22px; text: @tr("[ save & exit ]"); wrap: no-wrap; } }
         }
     }
 }
@@ -626,7 +626,7 @@ export component TodoPadPicker inherits PadPage {
     property <float> lhf: 40 / (25 * 1.26);
     rules-from: 64px;
     height: Math.min(root.max-h, 64px + rows.preferred-height + 14px);
-    PadHead { x: 34px; y: 26px; width: root.width - 50px; text: "Lists"; }
+    PadHead { x: 34px; y: 26px; width: root.width - 50px; text: @tr("Lists"); }
     Flickable {
         x: 34px; y: 64px; width: root.width - 50px; height: root.height - 64px - 14px;
         interactive: rows.preferred-height > self.height;
@@ -667,7 +667,7 @@ export component TodoPadSettings inherits PadPage {
     in property <[string]> look-names;
     rules-from: 64px;
     height: 64px + body.preferred-height + 14px;
-    PadHead { x: 34px; y: 26px; width: root.width - 50px; text: "Settings"; }
+    PadHead { x: 34px; y: 26px; width: root.width - 50px; text: @tr("Settings"); }
     body := TodoSettingsBody {
         x: 30px; y: 64px; width: root.width - 46px; pad-x: 4px;
         look: root.look; look-names: root.look-names;

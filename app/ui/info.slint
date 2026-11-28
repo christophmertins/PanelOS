@@ -195,7 +195,7 @@ component PagerLook inherits Rectangle {
     if root.rows > 0: Image { x: 390px; y: 64px; width: 44px; height: 44px; source: root.led; }
     if root.backlight: Rectangle { x: 64px; y: 118px; width: 352px; height: 184px; background: #c8ff9a59; }
     if root.menu: Rectangle { x: 64px; y: 118px; width: 352px; height: 184px; clip: true;
-        if root.menu-t >= 20: LcdText { x: 12px; y: 6px; width: parent.width - 24px; height: 22px; text: "MENU"; }
+        if root.menu-t >= 20: LcdText { x: 12px; y: 6px; width: parent.width - 24px; height: 22px; text: @tr("MENU"); }
         if root.menu-t >= 20: LcdText { x: 12px; y: 6px; width: parent.width - 24px; height: 22px; text: root.clock; align: TextHorizontalAlignment.right; }
         if root.menu-t >= 20: Rectangle { x: 12px; y: 30px; width: parent.width - 24px; height: 2px; background: root.ink.with-alpha(0.6); }
         for l[i] in ["LOOK", "FINISH", "TIME", "EXIT"]: Rectangle {
@@ -256,9 +256,9 @@ component NewsLook inherits Rectangle {
     background: @linear-gradient(160deg, #0b1f4d 0%, #071230 100%);
     // channel bug
     Rectangle { x: 16px; y: 48px; width: 112px; height: 26px; border-radius: 4px; background: #ffffff;
-        Text { x: 8px; y: 0; height: parent.height; text: "HOME NEWS"; font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #0b1f4d; vertical-alignment: center; } }
+        Text { x: 8px; y: 0; height: parent.height; text: @tr("HOME NEWS"); font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #0b1f4d; vertical-alignment: center; } }
     Rectangle { x: 134px; y: 48px; width: 48px; height: 26px; border-radius: 4px; background: #d8202a;
-        Text { text: "LIVE"; font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } }
+        Text { text: @tr("LIVE"); font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } }
     // one story, big (open), or the headlines list
     if root.open: TouchArea { clicked => { Act.act("info.close", ""); } }
     if root.open: Rectangle { x: 0; y: 200px; width: root.width; height: 150px;
@@ -455,7 +455,7 @@ export component InfoPage inherits Rectangle {
     changed open-request => { if root.current { Act.act("info.settings", ""); } }
 
     // ---------------------------------------------------------------- plain: the notifications page
-    if root.look == 0: Text { x: 16px; y: 46px; width: 330px; height: 34px; text: "Notifications"; font-size: 24px; font-weight: 600; color: Theme.text; vertical-alignment: center; }
+    if root.look == 0: Text { x: 16px; y: 46px; width: 330px; height: 34px; text: @tr("Notifications"); font-size: 24px; font-weight: 600; color: Theme.text; vertical-alignment: center; }
     if root.look == 0: Text { x: 16px; y: 80px; width: 330px; height: 20px; font-size: 14px; color: Theme.muted; vertical-alignment: center;
         text: root.notes.length == 0 ? "Nothing new" : root.notes.length == 1 ? "1 notification" : root.notes.length + " notifications"; }
     if root.look == 0 && root.notes.length > 0: Rectangle { x: 344px; y: 52px; width: 120px; height: 40px; border-radius: 20px;
@@ -463,7 +463,7 @@ export component InfoPage inherits Rectangle {
         clear := TouchArea { clicked => { Act.act("info.clear", ""); } }
         HorizontalLayout { alignment: center; spacing: 6px;
             Icon { width: 20px; text: "\u{F012D}"; font-size: 18px; color: Theme.text; }
-            Text { text: "Clear all"; font-size: 14px; font-weight: 600; color: Theme.text; vertical-alignment: center; } } }
+            Text { text: @tr("Clear all"); font-size: 14px; font-weight: 600; color: Theme.text; vertical-alignment: center; } } }
     if root.look == 0: Flickable { x: 0; y: 108px; width: root.width; height: root.height - 108px;
         content-width: root.width; content-height: max(self.height, nl.preferred-height); content-y: -root.scroll;
         nl := VerticalLayout { x: 0; y: root.arrive-t < 220 ? -84px * Math.pow(1 - root.arrive-t / 220, 3) : 0px;
@@ -574,15 +574,15 @@ export component InfoPage inherits Rectangle {
             background: Theme.surface; border-radius: 14px; border-width: 1px; border-color: Theme.outline;
             drop-shadow-blur: 32px; drop-shadow-offset-y: 12px; drop-shadow-color: #00000073;
             TouchArea { }
-            Text { x: 16px; y: 16px; width: parent.width - 32px; height: 26px; text: "Notifications"; font-family: "Space Grotesk"; font-size: 20px;
+            Text { x: 16px; y: 16px; width: parent.width - 32px; height: 26px; text: @tr("Notifications"); font-family: "Space Grotesk"; font-size: 20px;
                 font-weight: 500; color: Theme.text; vertical-alignment: center; }
-            Text { x: 16px; y: 54px; width: parent.width - 32px; height: 19px; text: "Look"; font-size: 14px; font-weight: 500; color: Theme.muted; vertical-alignment: center; }
+            Text { x: 16px; y: 54px; width: parent.width - 32px; height: 19px; text: @tr("Look"); font-size: 14px; font-weight: 500; color: Theme.muted; vertical-alignment: center; }
             Dropdown { x: 16px; y: 79px; width: parent.width - 32px; options: root.look-names; selected: root.look; picked(i) => { root.switch-look(i); } }
-            Text { x: 16px; y: 143px; width: parent.width - 32px; height: 19px; text: "Time format"; font-size: 14px; font-weight: 500; color: Theme.muted;
+            Text { x: 16px; y: 143px; width: parent.width - 32px; height: 19px; text: @tr("Time format"); font-size: 14px; font-weight: 500; color: Theme.muted;
                 vertical-alignment: center; }
             Segmented { x: 16px; y: 168px; width: parent.width - 32px; options: ["24-hour", "12-hour"]; selected: Clock.h24 ? 0 : 1;
                 picked(i) => { root.set-h24(i == 0); } }
-            TextButton { x: parent.width - 16px - self.width; y: 222px; width: 104px; text: "Done"; primary: true;
+            TextButton { x: parent.width - 16px - self.width; y: 222px; width: 104px; text: @tr("Done"); primary: true;
                 clicked => { Act.act("info.settings-close", ""); } }
         }
         if self.shown && root.look == 1: Rectangle {
@@ -596,18 +596,18 @@ export component InfoPage inherits Rectangle {
             Rectangle { x: 5px; y: 5px; width: parent.width - 10px; height: parent.height - 10px; border-radius: 1px; border-width: 1px; border-color: #9ea2a8;
                 background: @linear-gradient(160deg, #ffffff 0%, #e8ebed 100%); }
             // written in marker: the head in red, the labels in black
-            Text { x: 22px; y: 16px; width: parent.width - 44px; height: 36px; text: "Settings"; font-family: "Caveat"; font-size: 31px; font-weight: 700;
+            Text { x: 22px; y: 16px; width: parent.width - 44px; height: 36px; text: @tr("Settings"); font-family: "Caveat"; font-size: 31px; font-weight: 700;
                 color: #d32f2f; vertical-alignment: center; }
-            Text { x: 22px; y: 65px; width: parent.width - 44px; height: 29px; text: "Look"; font-family: "Caveat"; font-size: 23px; font-weight: 700;
+            Text { x: 22px; y: 65px; width: parent.width - 44px; height: 29px; text: @tr("Look"); font-family: "Caveat"; font-size: 23px; font-weight: 700;
                 color: #1b1d22; vertical-alignment: center; }
             Dropdown { x: 22px; y: 100px; width: parent.width - 44px; options: root.look-names; selected: root.look; picked(i) => { root.switch-look(i); }
                 tk-raised: #14161a0f; tk-line: #14161a47; tk-text: #1b1d22; tk-muted: #4a4e57; tk-menu: #fbfbfb; tk-pressed: #14161a1f; tk-accent: #d32f2f; }
-            Text { x: 22px; y: 164px; width: parent.width - 44px; height: 29px; text: "Time format"; font-family: "Caveat"; font-size: 23px; font-weight: 700;
+            Text { x: 22px; y: 164px; width: parent.width - 44px; height: 29px; text: @tr("Time format"); font-family: "Caveat"; font-size: 23px; font-weight: 700;
                 color: #1b1d22; vertical-alignment: center; }
             Segmented { x: 22px; y: 199px; width: parent.width - 44px; options: ["24-hour", "12-hour"]; selected: Clock.h24 ? 0 : 1;
                 picked(i) => { root.set-h24(i == 0); }
                 tk-raised: #14161a0f; tk-text: #1b1d22; tk-on-text: #f7f8f8; tk-accent: #d32f2f; }
-            TextButton { x: parent.width - 22px - self.width; y: 255px; width: 104px; text: "Done"; primary: true;
+            TextButton { x: parent.width - 22px - self.width; y: 255px; width: 104px; text: @tr("Done"); primary: true;
                 tk-raised: #14161a0f; tk-pressed: #14161a1f; tk-text: #1b1d22; tk-on-text: #f7f8f8;
                 clicked => { Act.act("info.settings-close", ""); } }
             // the marker in its aluminium tray at the foot
@@ -714,7 +714,7 @@ export component InfoPage inherits Rectangle {
                 // the head bar: the TV's mark and MENU
                 Rectangle { x: 2px; y: 2px; width: parent.width - 4px; height: 38px; background: #d8202a;
                     Icon { x: 14px; y: 0; width: 20px; height: parent.height; text: "\u{F07F4}"; font-size: 20px; color: #ffffff; }
-                    Text { x: 42px; y: 0; height: parent.height; text: "MENU"; font-size: 16px; font-weight: 900; letter-spacing: 2px; color: #ffffff;
+                    Text { x: 42px; y: 0; height: parent.height; text: @tr("MENU"); font-size: 16px; font-weight: 900; letter-spacing: 2px; color: #ffffff;
                         vertical-alignment: center; } }
                 for l[i] in [{ t: "LOOK", v: root.look-name.to-uppercase() }, { t: "CLOCK", v: Clock.h24 ? "24 HOUR" : "12 HOUR" }, { t: "EXIT", v: "" }]: Rectangle {
                     x: 10px; y: 48px + i * 52px; width: parent.width - 20px; height: 48px;
@@ -750,7 +750,7 @@ export component InfoPage inherits Rectangle {
             vertical-alignment: center; overflow: elide; }
         Text { x: 32px; y: 252px; width: 416px; height: 48px; text: root.crit-message; font-size: 16px; color: #ffffffe6; horizontal-alignment: center; wrap: word-wrap; overflow: elide; }
         Text { x: 16px; y: 304px; width: 448px; height: 20px; text: root.crit-source; font-size: 13px; color: #ffffffb3; horizontal-alignment: center; vertical-alignment: center; }
-        if !root.crit-button: Text { x: 16px; y: 370px; width: 448px; height: 36px; text: "Ends when the sensor clears"; font-size: 15px; font-weight: 600;
+        if !root.crit-button: Text { x: 16px; y: 370px; width: 448px; height: 36px; text: @tr("Ends when the sensor clears"); font-size: 15px; font-weight: 600;
             color: #ffffffcc; horizontal-alignment: center; vertical-alignment: center; }
         if root.crit-button: Rectangle { x: 80px; y: 356px; width: 320px; height: 64px; border-radius: 32px; background: #ffffff33; border-width: 2px; border-color: #ffffff80;
             TouchArea {

@@ -194,7 +194,7 @@ export component CameraPage inherits Rectangle {
     if root.view == 0 && root.c.state == 0: Rectangle {
         x: root.width - (root.fit == 0 ? 26px : 16px) - self.width; y: root.fit == 0 ? 124px : 54px; width: lv.preferred-width + 34px; height: 26px; border-radius: 13px; background: #101114cc;
         Rectangle { x: 11px; y: 10px; width: 6px; height: 6px; border-radius: 3px; background: Theme.brand; }
-        lv := Text { x: 23px; y: 0; width: self.preferred-width; height: parent.height; text: "LIVE"; font-size: 12px; font-weight: 800; letter-spacing: 1px;
+        lv := Text { x: 23px; y: 0; width: self.preferred-width; height: parent.height; text: @tr("LIVE"); font-size: 12px; font-weight: 800; letter-spacing: 1px;
             color: #F5F3EE; vertical-alignment: center; }
     }
     if root.view == 0 && root.c.state == 0: HorizontalLayout {
@@ -262,17 +262,17 @@ export component CameraPage inherits Rectangle {
             border-radius: 14px; background: Theme.surface; border-width: 1px; border-color: Theme.outline;
             drop-shadow-offset-y: 12px; drop-shadow-blur: 32px; drop-shadow-color: #00000073;
             TouchArea { }
-            Text { x: 17px; y: 17px; width: parent.width - 34px; height: 28px; text: "Cameras"; font-family: Theme.heading-family; font-size: 20px;
+            Text { x: 17px; y: 17px; width: parent.width - 34px; height: 28px; text: @tr("Cameras"); font-family: Theme.heading-family; font-size: 20px;
                 font-weight: Theme.heading-weight; color: Theme.text; vertical-alignment: center; }
-            Text { x: 17px; y: 57px; width: parent.width - 34px; height: 20px; text: "Picture"; font-size: 14px; font-weight: 500; color: Theme.muted;
+            Text { x: 17px; y: 57px; width: parent.width - 34px; height: 20px; text: @tr("Picture"); font-size: 14px; font-weight: 500; color: Theme.muted;
                 vertical-alignment: center; }
             Segmented { x: 17px; y: 83px; width: parent.width - 34px; options: ["Whole picture", "Fill the screen"];
                 selected: root.fit; picked(i) => { Act.act("cam.fit", i == 0 ? "whole" : "fill"); } }
-            Text { x: 17px; y: 139px; width: parent.width - 34px; height: 20px; text: "Show"; font-size: 14px; font-weight: 500; color: Theme.muted;
+            Text { x: 17px; y: 139px; width: parent.width - 34px; height: 20px; text: @tr("Show"); font-size: 14px; font-weight: 500; color: Theme.muted;
                 vertical-alignment: center; }
             Segmented { x: 17px; y: 165px; width: parent.width - 34px; options: ["One camera", "All cameras"];
                 selected: root.view; picked(i) => { Act.act("cam.view", i); } }
-            TextButton { x: parent.width - 17px - self.width; y: 219px; width: 92px; text: "Done"; primary: true;
+            TextButton { x: parent.width - 17px - self.width; y: 219px; width: 92px; text: @tr("Done"); primary: true;
                 clicked => { Act.act("cam.settings-close", ""); } }
         }
     }
@@ -380,7 +380,7 @@ export component CameraPage inherits Rectangle {
             TouchArea { }
             Rectangle { x: 15px; y: 13px; width: 28px; height: 28px; border-radius: 14px; background: #ffffff33;
                 Icon { width: parent.width; height: parent.height; text: "\u{F036C}"; font-size: 18px; color: #ffffff; } }
-            GlowText { x: 51px; y: 13px; width: parent.width - 66px; height: 28px; text: "Reply at the door"; font-size: 15px; font-weight: 600;
+            GlowText { x: 51px; y: 13px; width: parent.width - 66px; height: 28px; text: @tr("Reply at the door"); font-size: 15px; font-weight: 600;
                 color: #ffffff; }
             Flickable {
                 x: 11px; y: 11px + card.head-h; width: 402px; height: card.body-h;

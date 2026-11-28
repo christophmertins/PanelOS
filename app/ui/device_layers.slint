@@ -10,7 +10,7 @@ import { Icon, RollPair } from "widgets.slint";
 export component ChildLockLayer inherits Rectangle {
     in property <bool> saver;
     in-out property <bool> open;
-    in property <string> title: "Child lock";
+    in property <string> title: @tr("Child lock");
     in property <string> sub: "Hold the lock to unlock.";
     in property <color> accent: Theme.accent;
     // how long the lock is held
@@ -76,12 +76,12 @@ export component ProxCalLayer inherits Rectangle {
     in property <int> count;    // the lead-in's seconds left
     in property <int> reach;    // done: cm
     in property <bool> ok;      // done: false = something moved in front, nothing changed
-    in property <string> lead-title: "Wake distance";
+    in property <string> lead-title: @tr("Wake distance");
     in property <string> lead-line: "Step back and keep the space in front of the panel clear.";
-    in property <string> measure-title: "Measuring…";
+    in property <string> measure-title: @tr("Measuring…");
     in property <string> measure-line: "Keep the space in front of the panel clear.";
-    in property <string> done-title: "Done";
-    in property <string> refused-title: "Something moved in front of the panel";
+    in property <string> done-title: @tr("Done");
+    in property <string> refused-title: @tr("Something moved in front of the panel");
     in property <string> refused-line: "Nothing was changed. Try again from Home Assistant.";
     background: #000000;
     TouchArea { clicked => { Act.act("prox.cancel", ""); } }

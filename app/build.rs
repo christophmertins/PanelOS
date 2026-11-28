@@ -4,6 +4,27 @@ use std::fmt::Write as _;
 #[path = "src/warp_pics.rs"]
 mod warp_pics;
 
+fn po_unquote(v: &str) -> String {
+    let v = v.trim().trim_start_matches('"').trim_end_matches('"');
+    let mut out = String::new();
+    let mut it = v.chars();
+    while let Some(c) = it.next() {
+        if c != '\\' {
+            out.push(c);
+            continue;
+        }
+        match it.next() {
+            Some('n') => out.push('\n'),
+            Some('t') => out.push('\t'),
+            Some('"') => out.push('"'),
+            Some('\\') => out.push('\\'),
+            Some(o) => out.push(o),
+            None => {}
+        }
+    }
+    out
+}
+
 fn main() {
     // The pages' pictures and fonts are not embedded: they are read at run time
     // from the UI bundle, by the absolute path they have in it. PANELOS_UI_DIR is
@@ -11,14 +32,19 @@ fn main() {
     match std::env::var("PANELOS_UI_DIR") {
         Ok(dir) => {
             let config = slint_build::CompilerConfiguration::new()
-                .embed_resources(slint_build::EmbedResourcesKind::AsAbsolutePath);
+                .embed_resources(slint_build::EmbedResourcesKind::AsAbsolutePath)
+                .with_bundled_translations(format!("{dir}/i18n"))
+                .with_default_translation_context(slint_build::DefaultTranslationContext::None);
             slint_build::compile_with_config(format!("{dir}/app.slint"), config).expect("Slint UI compile failed");
             println!("cargo:rerun-if-changed={dir}");
             // Pictures the app loads itself (page assets set as properties).
             println!("cargo:rustc-env=PANELOS_UI_PICTURES={dir}");
         }
         Err(_) => {
-            slint_build::compile("ui/app.slint").expect("Slint UI compile failed");
+            let config = slint_build::CompilerConfiguration::new()
+            .with_bundled_translations("ui/i18n")
+            .with_default_translation_context(slint_build::DefaultTranslationContext::None);
+        slint_build::compile_with_config("ui/app.slint", config).expect("Slint UI compile failed");
             let here = std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default();
             println!("cargo:rustc-env=PANELOS_UI_PICTURES={here}/ui");
         }
@@ -43,6 +69,27 @@ fn main() {
     out.push_str("];\n");
     let dest = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("mdi_table.rs");
     std::fs::write(dest, out).unwrap();
+    // The German catalogue, for the messages the Rust side builds (the .slint
+    // strings are translated by Slint itself).
+    let po = std::fs::read_to_string("ui/i18n/de/LC_MESSAGES/nspanel-app.po").unwrap_or_default();
+    let mut tr = String::from("pub static TRANSLATIONS: &[(&str, &str)] = &[\n");
+    let mut id: Option<String> = None;
+    for line in po.lines() {
+        let line = line.trim();
+        if let Some(v) = line.strip_prefix("msgid ") {
+            id = Some(po_unquote(v));
+        } else if let Some(v) = line.strip_prefix("msgstr ") {
+            if let Some(id) = id.take() {
+                let msg = po_unquote(v);
+                if !id.is_empty() && !msg.is_empty() {
+                    writeln!(tr, "    ({id:?}, {msg:?}),").unwrap();
+                }
+            }
+        }
+    }
+    tr.push_str("];\n");
+    std::fs::write(std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("translations.rs"), tr).unwrap();
+    println!("cargo:rerun-if-changed=ui/i18n");
     println!("cargo:rerun-if-changed=ui/fonts/mdi-codepoints.txt");
     println!("cargo:rerun-if-changed=ui");
 

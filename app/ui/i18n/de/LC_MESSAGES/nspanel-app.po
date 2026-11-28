@@ -1,0 +1,482 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "# tap to add"
+msgstr "# tippen zum Hinzufügen"
+
+msgid "ARRIVES"
+msgstr "ANKUNFT"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add widget"
+msgstr "Widget hinzufügen"
+
+msgid "Alarm"
+msgstr "Wecker"
+
+msgid "Alarms & timers"
+msgstr "Wecker & Timer"
+
+msgid "All off"
+msgstr "Alles aus"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Automatic (light sensor)"
+msgstr "Automatisch (Lichtsensor)"
+
+msgid "BACKGROUND"
+msgstr "HINTERGRUND"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Brightness"
+msgstr "Helligkeit"
+
+msgid "CALENDAR"
+msgstr "KALENDER"
+
+msgid "CALENDARS"
+msgstr "KALENDER"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Calendars"
+msgstr "Kalender"
+
+msgid "Cameras"
+msgstr "Kameras"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Change network"
+msgstr "Netzwerk wechseln"
+
+msgid "Child lock"
+msgstr "Kindersicherung"
+
+msgid "Clear all"
+msgstr "Alle löschen"
+
+msgid "Colour"
+msgstr "Farbe"
+
+msgid "Colourful"
+msgstr "Bunt"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid "Completed"
+msgstr "Erledigt"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Connected to"
+msgstr "Verbunden mit"
+
+msgid "Counter"
+msgstr "Zähler"
+
+msgid "DATE"
+msgstr "DATUM"
+
+msgid "DEPARTS"
+msgstr "ABFAHRT"
+
+msgid "DEPARTURES"
+msgstr "ABFAHRTEN"
+
+msgid "DONE"
+msgstr "FERTIG"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Dentist"
+msgstr "Zahnarzt"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Dismiss"
+msgstr "Schließen"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Display mode"
+msgstr "Anzeigemodus"
+
+msgid "Do not disturb"
+msgstr "Nicht stören"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "EVENT"
+msgstr "TERMIN"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit event"
+msgstr "Termin bearbeiten"
+
+msgid "Ends when the sensor clears"
+msgstr "Endet, wenn der Sensor frei ist"
+
+msgid "FAN"
+msgstr "LÜFTER"
+
+msgid "Fan"
+msgstr "Lüfter"
+
+msgid "Forward"
+msgstr "Vor"
+
+msgid "Functions"
+msgstr "Funktionen"
+
+msgid "GAP"
+msgstr "LÜCKE"
+
+msgid "Good morning"
+msgstr "Guten Morgen"
+
+msgid "HOME NEWS"
+msgstr "NEWS ZUHAUSE"
+
+msgid "HUMIDITY"
+msgstr "LUFTFEUCHTE"
+
+msgid "Hold the mark"
+msgstr "Markierung halten"
+
+msgid "ITEMS LEFT"
+msgstr "OFFEN"
+
+msgid "LAP"
+msgstr "RUNDE"
+
+msgid "LISTS"
+msgstr "LISTEN"
+
+msgid "LOOK"
+msgstr "LOOK"
+
+msgid "Label"
+msgstr "Bezeichnung"
+
+msgid "Layer"
+msgstr "Ebene"
+
+msgid "Lists"
+msgstr "Listen"
+
+msgid "Loading the dashboard…"
+msgstr "Dashboard wird geladen…"
+
+msgid "Log out of Home Assistant"
+msgstr "Von Home Assistant abmelden"
+
+msgid "Long titles"
+msgstr "Lange Titel"
+
+msgid "Look"
+msgstr "Look"
+
+msgid "MENU"
+msgstr "MENÜ"
+
+msgid "MODE"
+msgstr "MODUS"
+
+msgid "Measuring…"
+msgstr "Messe…"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Music from Music Assistant or a sound of your own: pick it for this alarm in Home Assistant and it shows up here."
+msgstr "Musik von Music Assistant oder ein eigener Ton: in Home Assistant für diesen Wecker wählen, dann erscheint er hier."
+
+msgid "NEW TIMER"
+msgstr "NEUER TIMER"
+
+msgid "NOTE"
+msgstr "NOTIZ"
+
+msgid "NOTIFICATIONS"
+msgstr "BENACHRICHTIGUNGEN"
+
+msgid "Never mind"
+msgstr "Egal"
+
+msgid "New item"
+msgstr "Neuer Eintrag"
+
+msgid "New timer"
+msgstr "Neuer Timer"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "OFF"
+msgstr "AUS"
+
+msgid "ON"
+msgstr "AN"
+
+msgid "OPTIONS"
+msgstr "OPTIONEN"
+
+msgid "One colour"
+msgstr "Eine Farbe"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Opens on tap"
+msgstr "Öffnet per Tipp"
+
+msgid "PAUSED"
+msgstr "PAUSIERT"
+
+msgid "PRESET"
+msgstr "PRESET"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "People"
+msgstr "Personen"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Preset"
+msgstr "Voreinstellung"
+
+msgid "Profile pictures"
+msgstr "Profilbilder"
+
+msgid "Quick controls"
+msgstr "Schnellzugriff"
+
+msgid "READ-ONLY CALENDAR"
+msgstr "NUR-LESE-KALENDER"
+
+msgid "ROOM"
+msgstr "RAUM"
+
+msgid "Read-only calendar"
+msgstr "Nur-Lese-Kalender"
+
+msgid "Reboot panel"
+msgstr "Panel neu starten"
+
+msgid "Redecorating again?"
+msgstr "Wieder am Umdekorieren?"
+
+msgid "Reply at the door"
+msgstr "An der Tür antworten"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Restart app"
+msgstr "App neu starten"
+
+msgid "Rooms"
+msgstr "Räume"
+
+msgid "SCENE"
+msgstr "SZENE"
+
+msgid "SELECT"
+msgstr "AUSWÄHLEN"
+
+msgid "SELECT ROOM"
+msgstr "RAUM WÄHLEN"
+
+msgid "SET"
+msgstr "SETZEN"
+
+msgid "SETTINGS"
+msgstr "EINSTELLUNGEN"
+
+msgid "SNOOZE"
+msgstr "SCHLUMMERN"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Scene"
+msgstr "Szene"
+
+msgid "Screen off"
+msgstr "Bildschirm aus"
+
+msgid "Screensaver"
+msgstr "Bildschirmschoner"
+
+msgid "Screensaver after"
+msgstr "Bildschirmschoner nach"
+
+msgid "Scroll speed"
+msgstr "Scrollgeschwindigkeit"
+
+msgid "Second wake word"
+msgstr "Zweites Weckwort"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Set"
+msgstr "Setzen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Show"
+msgstr "Zeigen"
+
+msgid "Snooze 9 min"
+msgstr "9 Min. schlummern"
+
+msgid "Something moved in front of the panel"
+msgstr "Etwas hat sich vor dem Panel bewegt"
+
+msgid "Sound"
+msgstr "Ton"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Stopwatch"
+msgstr "Stoppuhr"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Swing"
+msgstr "Schwenken"
+
+msgid "TIME"
+msgstr "ZEIT"
+
+msgid "TIMER"
+msgstr "TIMER"
+
+msgid "TIMERS"
+msgstr "TIMER"
+
+msgid "TOTAL"
+msgstr "GESAMT"
+
+msgid "TRIG"
+msgstr "AUSLÖSER"
+
+msgid "Tap one, then choose its place"
+msgstr "Eins antippen, dann den Platz wählen"
+
+msgid "Theme"
+msgstr "Design"
+
+msgid "Thermostat"
+msgstr "Thermostat"
+
+msgid "Time format"
+msgstr "Zeitformat"
+
+msgid "Timer"
+msgstr "Timer"
+
+msgid "Timer look"
+msgstr "Timer-Look"
+
+msgid "To-do"
+msgstr "Aufgaben"
+
+msgid "Try now"
+msgstr "Jetzt versuchen"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Voice"
+msgstr "Stimme"
+
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgid "Wake distance"
+msgstr "Weckentfernung"
+
+msgid "Wake when someone approaches"
+msgstr "Wecken bei Annäherung"
+
+msgid "Wake word"
+msgstr "Weckwort"
+
+msgid "Weight"
+msgstr "Gewicht"
+
+msgid "White"
+msgstr "Weiß"
+
+msgid "ZONE"
+msgstr "ZONE"
+
+msgid "ZONES"
+msgstr "ZONEN"
+
+msgid "[ save & exit ]"
+msgstr "[ speichern & beenden ]"
+
+msgid "boot: mic ok · ear ok · link ok"
+msgstr "Start: Mikrofon ok · Ohr ok · Verbindung ok"
+
+msgid "look"
+msgstr "Look"
+
+msgid "time"
+msgstr "Zeit"
+
+msgid "▶ RUN"
+msgstr "▶ START"

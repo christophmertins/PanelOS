@@ -477,13 +477,13 @@ export component CalMenus inherits Rectangle {
             TouchArea { }
             Flickable { width: parent.width; height: parent.height; content-height: pl.preferred-height; interactive: pl.preferred-height > self.height;
                 pl := VerticalLayout { width: 340px; padding: 6px; spacing: 0px; alignment: start;
-                    Rectangle { height: 33px; Text { x: 10px; y: 8px; height: 19px; text: "View"; font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; } }
+                    Rectangle { height: 33px; Text { x: 10px; y: 8px; height: 19px; text: @tr("View"); font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; } }
                     Rectangle { height: 50px;
                         Segmented { x: 6px; y: 2px; width: parent.width - 12px; options: ["Agenda", "Day", "3 days", "Week", "Month"];
                             selected: root.view-wait ? (root.pending-view == 0 ? 0 : root.pending-view == 1 ? 1 : root.pending-view == 4 ? 2 : root.pending-view == 2 ? 3 : 4)
                                 : root.view == 0 ? 0 : root.view == 1 ? 1 : root.view == 4 ? 2 : root.view == 2 ? 3 : 4;
                             picked(i) => { root.pending-view = i == 0 ? 0 : i == 1 ? 1 : i == 2 ? 4 : i == 3 ? 2 : 3; root.view-wait = true; } } }
-                    Rectangle { height: 33px; Text { x: 10px; y: 8px; height: 19px; text: "Calendars"; font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; } }
+                    Rectangle { height: 33px; Text { x: 10px; y: 8px; height: 19px; text: @tr("Calendars"); font-size: 13px; font-weight: 600; color: Theme.muted; vertical-alignment: center; } }
                     for c[i] in root.cals: Rectangle {
                         height: max(52px, pr.preferred-height);
                         HorizontalLayout { x: i == root.shake-i ? root.shake-x : 0px; padding-left: 10px; padding-right: 12px; spacing: 10px;
@@ -510,7 +510,7 @@ export component CalMenus inherits Rectangle {
             Flickable { width: parent.width; height: parent.height; content-height: pb.preferred-height; interactive: pb.preferred-height > self.height;
                 pb := VerticalLayout { width: 300px; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 12px; spacing: 0px; alignment: start;
                     Rectangle { height: 41px;
-                        Text { x: 0; y: 0; height: 26px; text: "GATES"; font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #f4f4f2; vertical-alignment: center; }
+                        Text { x: 0; y: 0; height: 26px; text: @tr("GATES"); font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #f4f4f2; vertical-alignment: center; }
                         Flap { x: parent.width - self.width; y: 0; chars: root.clock-cells; cells: root.clock-cells.length; ink: #f4f4f2; t: pbc.ft; seed: 3; }
                         Rectangle { x: 0; y: 34px; width: parent.width; height: 1px; background: #232326; } }
                     for c[i] in root.cals: gate := Rectangle {
@@ -547,7 +547,7 @@ export component CalMenus inherits Rectangle {
             Flickable { width: parent.width; height: parent.height; content-height: pt.preferred-height; interactive: pt.preferred-height > self.height;
                 pt := VerticalLayout { width: 272px; padding-left: 16px; padding-right: 16px; padding-top: 16px; padding-bottom: 12px; spacing: 0px; alignment: start;
                     Rectangle { height: 31px;
-                        Text { width: parent.width; height: 18px; text: "CALENDARS"; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #c8202a;
+                        Text { width: parent.width; height: 18px; text: @tr("CALENDARS"); font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #c8202a;
                             horizontal-alignment: center; vertical-alignment: center; }
                         Rectangle { y: 26px; height: 1px; background: #d9d6cc; } }
                     for c[i] in root.cals: slip := Rectangle {
@@ -587,7 +587,7 @@ export component CalMenus inherits Rectangle {
             TouchArea { }
             Flickable { width: parent.width; height: parent.height; content-height: pw.preferred-height; interactive: pw.preferred-height > self.height;
                 pw := VerticalLayout { width: 272px; padding-left: 16px; padding-right: 16px; padding-top: 14px; padding-bottom: 12px; spacing: 0px; alignment: start;
-                    Rectangle { height: 38px; Text { x: 2px; y: 0; height: 30px; text: "Calendars"; font-family: "Caveat"; font-size: 27px; font-weight: 700; color: #c0242a;
+                    Rectangle { height: 38px; Text { x: 2px; y: 0; height: 30px; text: @tr("Calendars"); font-family: "Caveat"; font-size: 27px; font-weight: 700; color: #c0242a;
                         vertical-alignment: center; } }
                     for c[i] in root.cals: line := Rectangle {
                         height: max(42px, wn.preferred-height + 10px);
@@ -665,17 +665,17 @@ export component CalMenus inherits Rectangle {
                     padding-top: root.st-look == 1 ? 10px : root.st-look == 2 ? 14px : root.st-look == 3 ? 14px : 6px;
                     padding-bottom: root.st-look == 1 ? 12px : root.st-look == 2 ? 12px : root.st-look == 3 ? 12px : 6px;
                     // the head
-                    if root.st-look == 0: Rectangle { height: 42px; Text { x: 10px; y: 10px; height: 28px; text: "Calendar"; font-family: "Space Grotesk"; font-size: 20px;
+                    if root.st-look == 0: Rectangle { height: 42px; Text { x: 10px; y: 10px; height: 28px; text: @tr("Calendar"); font-family: "Space Grotesk"; font-size: 20px;
                         font-weight: 500; color: Theme.text; vertical-alignment: center; } }
                     if root.st-look == 1: Rectangle { height: 41px;
-                        Text { x: 0; y: 0; height: 26px; text: "SETTINGS"; font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #f4f4f2; vertical-alignment: center; }
+                        Text { x: 0; y: 0; height: 26px; text: @tr("SETTINGS"); font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #f4f4f2; vertical-alignment: center; }
                         Flap { x: parent.width - self.width; y: 0; chars: root.clock-cells; cells: root.clock-cells.length; ink: #f4f4f2;
                             t: set-host.leaving ? 100000 : set-host.t-in - 144; seed: 4; }
                         Rectangle { x: 0; y: 34px; width: parent.width; height: 1px; background: #232326; } }
                     if root.st-look == 2: Rectangle { height: 44px;
-                        Text { x: 0; y: 0; height: 22px; text: "SETTINGS"; font-size: 16px; font-weight: 800; letter-spacing: 3px; color: #2a251c; vertical-alignment: center; }
+                        Text { x: 0; y: 0; height: 22px; text: @tr("SETTINGS"); font-size: 16px; font-weight: 800; letter-spacing: 3px; color: #2a251c; vertical-alignment: center; }
                         Text { x: 0; y: 22px; height: 14px; text: root.desk-line; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: #4d463a; vertical-alignment: center; } }
-                    if root.st-look == 3: Rectangle { height: 38px; Text { x: 2px; y: 0; height: 30px; text: "Settings"; font-family: "Caveat"; font-size: 27px; font-weight: 700;
+                    if root.st-look == 3: Rectangle { height: 38px; Text { x: 2px; y: 0; height: 30px; text: @tr("Settings"); font-family: "Caveat"; font-size: 27px; font-weight: 700;
                         color: #c0242a; vertical-alignment: center; } }
                     // Calendar look
                     VerticalLayout { spacing: 6px; padding-top: 8px; padding-bottom: 8px; padding-left: root.st-look == 0 ? 10px : 2px; padding-right: self.padding-left;
@@ -787,7 +787,7 @@ export component CalMenus inherits Rectangle {
                     if root.dy-look == 0: Rectangle { height: 46px; Text { x: 10px; y: 10px; width: parent.width - 20px; height: 28px; text: root.day-title;
                         font-family: "Space Grotesk"; font-size: 20px; font-weight: 500; color: Theme.text; vertical-alignment: center; } }
                     if root.dy-look == 1: Rectangle { height: 36px;
-                        Text { x: 0; y: 0; height: 30px; text: "DEPARTURES"; font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #111111; vertical-alignment: center; }
+                        Text { x: 0; y: 0; height: 30px; text: @tr("DEPARTURES"); font-size: 22px; font-weight: 900; letter-spacing: 0.5px; color: #111111; vertical-alignment: center; }
                         Text { x: 0; y: 0; width: parent.width; height: 30px; text: root.day-week ? "TIMETABLE · THIS WEEK" : root.day-caps; font-size: 11px; font-weight: 700;
                             letter-spacing: 1px; color: #111111; horizontal-alignment: right; vertical-alignment: center; }
                         Rectangle { y: 33px; height: 3px; background: #111111; } }
@@ -954,26 +954,26 @@ export component CalMenus inherits Rectangle {
                             if root.ev.note != "": VerticalLayout { padding-top: 8px;
                                 Text { min-width: 0px; height: self.preferred-height; text: root.ev.note; font-size: 14px; color: Theme.muted; wrap: word-wrap; } } }
                         if !root.edit && root.dt-look == 1: VerticalLayout { padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 2px; spacing: 10px;
-                            VerticalLayout { spacing: 2px; Text { text: "EVENT"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                            VerticalLayout { spacing: 2px; Text { text: @tr("EVENT"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                 Text { min-width: 0px; height: self.preferred-height; text: root.ev.title; font-size: 21px; font-weight: 700; color: #15161a; wrap: word-wrap; } }
                             HorizontalLayout { spacing: 14px;
                                 VerticalLayout { spacing: 10px; horizontal-stretch: 1; preferred-width: 1px; alignment: start;
-                                    VerticalLayout { spacing: 2px; Text { text: "DATE"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                                    VerticalLayout { spacing: 2px; Text { text: @tr("DATE"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                         Text { min-width: 0px; height: self.preferred-height; text: root.ev.date; font-size: 16px; font-weight: 700; color: #15161a; wrap: word-wrap; } }
-                                    VerticalLayout { spacing: 2px; Text { text: "ARRIVES"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                                    VerticalLayout { spacing: 2px; Text { text: @tr("ARRIVES"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                         Text { min-width: 0px; height: self.preferred-height; text: root.ev.all-day ? "—" : root.ev.t2; font-size: 16px; font-weight: 700; color: #15161a; wrap: word-wrap; } } }
                                 VerticalLayout { spacing: 10px; horizontal-stretch: 1; preferred-width: 1px; alignment: start;
-                                    VerticalLayout { spacing: 2px; Text { text: "DEPARTS"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                                    VerticalLayout { spacing: 2px; Text { text: @tr("DEPARTS"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                         Text { min-width: 0px; height: self.preferred-height; text: root.ev.all-day ? "All day" : root.ev.t1; font-size: 16px; font-weight: 700; color: #15161a; wrap: word-wrap; } }
-                                    VerticalLayout { spacing: 2px; Text { text: "GATE"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                                    VerticalLayout { spacing: 2px; Text { text: @tr("GATE"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                         Text { min-width: 0px; height: self.preferred-height; text: root.ev.code + " · " + root.ev.cal; font-size: 16px; font-weight: 700; color: #15161a; wrap: word-wrap; } } } }
-                            if root.ev.place != "": VerticalLayout { spacing: 2px; Text { text: "TERMINAL"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                            if root.ev.place != "": VerticalLayout { spacing: 2px; Text { text: @tr("TERMINAL"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                 Text { min-width: 0px; height: self.preferred-height; text: root.ev.place; font-size: 16px; font-weight: 700; color: #15161a; wrap: word-wrap; } }
                             if root.ev.rel != "": HorizontalLayout { alignment: start;
                                 Rectangle { width: bt.preferred-width + 16px; height: 24px; border-radius: 4px; background: root.ev.rel == "now" ? #4cd96438 : #f2a51a33;
                                     bt := Text { x: 8px; text: (root.ev.rel == "now" ? "Boarding now" : "Boards " + root.ev.rel).to-uppercase(); font-size: 13px; font-weight: 800;
                                         letter-spacing: 1.4px; color: root.ev.rel == "now" ? #0d6b28 : #7a4f00; vertical-alignment: center; } } }
-                            if root.ev.note != "": VerticalLayout { spacing: 2px; Text { text: "NOTE"; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
+                            if root.ev.note != "": VerticalLayout { spacing: 2px; Text { text: @tr("NOTE"); font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: #8a8a90; }
                                 Text { min-width: 0px; height: self.preferred-height; text: root.ev.note; font-size: 13px; color: #4b4d52; wrap: word-wrap; } }
                             // the perforation with two punched notches
                             Rectangle { height: 22px;
@@ -982,11 +982,11 @@ export component CalMenus inherits Rectangle {
                                 Rectangle { x: parent.width + 7px; y: 2px; width: 18px; height: 18px; border-radius: 9px; background: #070708; } }
                             // the stub: Edit (or the read-only stamp) and the barcode drawn from the title
                             HorizontalLayout { padding-bottom: 12px; spacing: 12px; alignment: space-between;
-                                if root.ev.editable: CalButton { text: "Edit"; icon: "\u{F03EB}"; ground: #15161a; ink: #f7f5ef;
+                                if root.ev.editable: CalButton { text: @tr("Edit"); icon: "\u{F03EB}"; ground: #15161a; ink: #f7f5ef;
                                     clicked => { Act.act("cal.edit", root.ev.id); } }
                                 if !root.ev.editable: Rectangle { width: 168px; height: 48px;
                                     Rectangle { x: 4px; y: 8px; width: 150px; height: 30px; border-width: 2px; border-color: #c8202a; border-radius: 6px; transform-rotation: -4deg;
-                                        Text { text: "READ-ONLY CALENDAR"; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #c8202a; horizontal-alignment: center;
+                                        Text { text: @tr("READ-ONLY CALENDAR"); font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #c8202a; horizontal-alignment: center;
                                             vertical-alignment: center; } } }
                                 Rectangle { width: 150px; height: 48px;
                                     for b in 37: Rectangle { x: b * 4px; y: 7px; height: 34px; width: (1 + Math.floor(CalM.noise(root.ev.title.character-count + b, b * 3 + root.ev.start) * 3)) * 1px;
@@ -1003,7 +1003,7 @@ export component CalMenus inherits Rectangle {
                                         Text { text: root.ev.rel; font-size: 13px; font-weight: 700; color: #c8202a; } }
                                     Rectangle { height: 1px; background: #dedbd2; } }
                             HorizontalLayout { spacing: 8px; padding-top: 8px; padding-bottom: 4px;
-                                Text { width: 70px; text: "CALENDAR"; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: #8a8880; vertical-alignment: center; }
+                                Text { width: 70px; text: @tr("CALENDAR"); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: #8a8880; vertical-alignment: center; }
                                 VerticalLayout { alignment: center; Rectangle { width: 10px; height: 10px; border-radius: 5px; background: root.ev.tint; } }
                                 Text { min-width: 0px; height: self.preferred-height; text: root.ev.cal; font-size: 14px; font-weight: 500; color: #1d1d20; wrap: word-wrap; horizontal-stretch: 1; vertical-alignment: center; } } }
                         if !root.edit && root.dt-look == 3: VerticalLayout { padding-left: 18px; padding-right: 18px; padding-top: 18px; padding-bottom: 2px; spacing: 2px;
@@ -1021,24 +1021,24 @@ export component CalMenus inherits Rectangle {
                         // Edit (calendars that allow it), or the read-only line
                         if !root.edit && root.dt-look != 1 && root.ev.editable: HorizontalLayout { alignment: start;
                             padding-left: root.dt-look == 0 ? 20px : root.dt-look == 2 ? 18px : 14px; padding-top: 10px; padding-bottom: 14px;
-                            if root.dt-look != 3: CalButton { text: "Edit"; icon: "\u{F03EB}"; ground: root.dt-look == 2 ? #2a251c : Theme.text;
+                            if root.dt-look != 3: CalButton { text: @tr("Edit"); icon: "\u{F03EB}"; ground: root.dt-look == 2 ? #2a251c : Theme.text;
                                 ink: root.dt-look == 2 ? #ece6d8 : Theme.background;
                                 clicked => { Act.act("cal.edit", root.ev.id); } }
                             // the wall card: the word circled in pen
                             if root.dt-look == 3: Rectangle { width: 100px; height: 46px;
-                                Text { text: "Edit"; font-family: "Caveat"; font-size: 26px; font-weight: 700; color: #1b348a; horizontal-alignment: center; vertical-alignment: center; }
+                                Text { text: @tr("Edit"); font-family: "Caveat"; font-size: 26px; font-weight: 700; color: #1b348a; horizontal-alignment: center; vertical-alignment: center; }
                                 Path { width: parent.width; height: parent.height; viewbox-width: 100; viewbox-height: 40; fill: transparent; stroke: #1b348a; stroke-width: 2px;
                                     stroke-line-cap: round; commands: "M 8 22 C 6 8 40 3 62 5 S 96 13 92 24 S 58 37 36 35 S 4 30 9 17"; }
                                 TouchArea { clicked => { Act.act("cal.edit", root.ev.id); } } } }
                         if !root.edit && root.dt-look != 1 && !root.ev.editable: HorizontalLayout { spacing: 6px; alignment: start;
                             padding-left: root.dt-look == 0 ? 20px : 18px; padding-top: 10px; padding-bottom: 14px;
                             Icon { width: 18px; text: "\u{F0341}"; font-size: 16px; color: root.dt-look == 3 ? #56565c : root.dt-look == 2 ? #8a8880 : Theme.faint; }
-                            Text { min-width: 0px; height: self.preferred-height; text: "Read-only calendar"; font-family: root.dt-look == 3 ? "Caveat" : ""; font-size: root.dt-look == 3 ? 20px : 13px;
+                            Text { min-width: 0px; height: self.preferred-height; text: @tr("Read-only calendar"); font-family: root.dt-look == 3 ? "Caveat" : ""; font-size: root.dt-look == 3 ? 20px : 13px;
                                 color: root.dt-look == 3 ? #56565c : root.dt-look == 2 ? #8a8880 : Theme.faint; vertical-alignment: center; wrap: word-wrap; } }
                         // ================= the edit form
-                        if root.edit && root.dt-look == 0: Rectangle { height: 46px; Text { x: 20px; y: 12px; height: 28px; text: "Edit event"; font-family: "Space Grotesk";
+                        if root.edit && root.dt-look == 0: Rectangle { height: 46px; Text { x: 20px; y: 12px; height: 28px; text: @tr("Edit event"); font-family: "Space Grotesk";
                             font-size: 20px; font-weight: 500; color: Theme.text; vertical-alignment: center; } }
-                        if root.edit && root.dt-look == 3: Rectangle { height: 52px; Text { x: 18px; y: 14px; height: 30px; text: "Edit"; font-family: "Caveat"; font-size: 27px;
+                        if root.edit && root.dt-look == 3: Rectangle { height: 52px; Text { x: 18px; y: 14px; height: 30px; text: @tr("Edit"); font-family: "Caveat"; font-size: 27px;
                             font-weight: 700; color: #c0242a; vertical-alignment: center; } }
                         if root.edit: VerticalLayout {
                             padding-left: root.dt-look == 0 ? 14px : root.dt-look == 3 ? 16px : root.dt-look == 2 ? 18px : 16px; padding-right: self.padding-left;
@@ -1057,7 +1057,7 @@ export component CalMenus inherits Rectangle {
     if root.edit && root.edit-typing: Rectangle {
         x: 0; y: Theme.keyboard-top - 6px; width: root.width; height: root.height - self.y; background: Theme.background;
         TouchArea { }
-        Keyboard { x: Theme.pad; y: 6px; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: "Done";
+        Keyboard { x: Theme.pad; y: 6px; width: root.width - 2 * Theme.pad; layer: root.kb-layer; layout: root.kb-layout; enter-label: @tr("Done");
             key(k) => { Act.act("cal.key", k); } }
     }
 
@@ -1068,7 +1068,7 @@ export component CalMenus inherits Rectangle {
         TouchArea { }
         ut := Text { min-width: 0px; x: 16px; y: 0; width: parent.width - 140px; height: parent.height; text: root.undo-text; font-size: 15px; color: Theme.text; vertical-alignment: center;
             wrap: word-wrap; }
-        TextButton { x: parent.width - self.width - 6px; y: (parent.height - self.height) / 2; width: 110px; height: 40px; text: "Undo";
+        TextButton { x: parent.width - self.width - 6px; y: (parent.height - self.height) / 2; width: 110px; height: 40px; text: @tr("Undo");
             clicked => { Act.act("cal.undo", ""); } }
     }
 }

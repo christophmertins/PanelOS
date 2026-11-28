@@ -221,7 +221,7 @@ export component NotifWindow inherits Rectangle {
         // Dismiss under it
         Rectangle { x: (375px - dz.preferred-width - 36px) / 2; y: 330px; width: dz.preferred-width + 36px; height: 44px; border-radius: 22px; background: #ffffff2e;
             TouchArea { clicked => { Act.act("pop.dismiss", ""); } }
-            dz := Text { x: 18px; width: self.preferred-width; height: parent.height; text: "Dismiss"; font-size: 15px; font-weight: 600; color: #ffffff; vertical-alignment: center; } }
+            dz := Text { x: 18px; width: self.preferred-width; height: parent.height; text: @tr("Dismiss"); font-size: 15px; font-weight: 600; color: #ffffff; vertical-alignment: center; } }
     }
     pure function blocks(k: int) -> string {
         (k > 0 ? "▮" : "▯") + (k > 1 ? "▮" : "▯") + (k > 2 ? "▮" : "▯") + (k > 3 ? "▮" : "▯") + (k > 4 ? "▮" : "▯") + (k > 5 ? "▮" : "▯")
@@ -247,11 +247,11 @@ export component NotifWindow inherits Rectangle {
             VerticalLayout { padding-top: 14px; padding-bottom: 14px; spacing: 0;
                 HorizontalLayout { padding-left: 14px; padding-right: 14px; spacing: 6px; height: 26px;
                     Rectangle { width: 112px; border-radius: 4px; background: #ffffff;
-                        Text { x: 8px; height: parent.height; text: "HOME NEWS"; font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #0b1f4d; vertical-alignment: center; } }
+                        Text { x: 8px; height: parent.height; text: @tr("HOME NEWS"); font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #0b1f4d; vertical-alignment: center; } }
                     Rectangle { width: 58px; border-radius: 4px; background: #d8202a;
                         Rectangle { x: 8px; y: (parent.height - 6px) / 2; width: 6px; height: 6px; border-radius: 3px; background: #ffffff;
                             opacity: Math.mod((animation-tick() - root.op-t0) / 1ms, 1000) < 500 ? 1 : 0.25; }
-                        Text { x: 18px; height: parent.height; text: "LIVE"; font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #ffffff; vertical-alignment: center; } }
+                        Text { x: 18px; height: parent.height; text: @tr("LIVE"); font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #ffffff; vertical-alignment: center; } }
                     Rectangle { horizontal-stretch: 1; }
                     Text { text: root.count > 1 ? (root.index + 1) + "/" + root.count : ""; font-size: 12px; font-weight: 700; color: #9fb0d6; vertical-alignment: center; } }
                 Rectangle { height: 16px; }
